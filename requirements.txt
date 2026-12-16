@@ -1,0 +1,10 @@
+torch==2.16.0  # CPU wheel: --index-url https://download.pytorch.org/whl/cpu
+transformers==5.27.1
+datasets==5.2.0
+accelerate
+scikit-learn==1.10.0
+scipy==1.18.1
+numpy==2.5.5
+pandas==3.1.2
+matplotlib==3.11.2
+huggingface_hub

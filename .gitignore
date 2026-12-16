@@ -1,0 +1,8 @@
+.venv/
+raw/
+models/
+logs/
+PROGRESS.md
+install.log
+__pycache__/
+*.pyc

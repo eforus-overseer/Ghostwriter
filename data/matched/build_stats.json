@@ -1,0 +1,37 @@
+{
+ "dropped": {
+  "llama3.2-1b": 1,
+  "olmo2-1b": 3,
+  "qwen2.5-0.5b": 28,
+  "gemma3-1b": 1,
+  "smollm2-360m": 98
+ },
+ "counts": {
+  "test|human": 160,
+  "val|human": 40,
+  "train|human": 200,
+  "test_domain|human": 80,
+  "train|llama3.2-1b": 200,
+  "test|llama3.2-1b": 160,
+  "val|llama3.2-1b": 40,
+  "test_domain|llama3.2-1b": 79,
+  "test_model|olmo2-1b": 397,
+  "test_domain_model|olmo2-1b": 80,
+  "train|qwen2.5-0.5b": 191,
+  "test|qwen2.5-0.5b": 149,
+  "val|qwen2.5-0.5b": 36,
+  "test_domain|qwen2.5-0.5b": 76,
+  "train|gemma3-1b": 199,
+  "test|gemma3-1b": 160,
+  "val|gemma3-1b": 40,
+  "test_domain|gemma3-1b": 80,
+  "train|tinyllama-1.1b": 200,
+  "test|tinyllama-1.1b": 160,
+  "val|tinyllama-1.1b": 40,
+  "test_domain|tinyllama-1.1b": 80,
+  "train|smollm2-360m": 163,
+  "test|smollm2-360m": 124,
+  "val|smollm2-360m": 34,
+  "test_domain|smollm2-360m": 61
+ }
+}
