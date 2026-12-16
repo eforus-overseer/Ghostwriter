@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ghostwriter: who wrote it?</title>
+<style>
+:root{--bg:#fcfcfb;--ink:#0b0b0b;--ink2:#52514e;--muted:#898781;--grid:#e1e0d9;--blue:#2a78d6;--orange:#eb6834;--aqua:#1baf7a}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Helvetica Neue",Helvetica,Arial,sans-serif}
+main{max-width:920px;margin:0 auto;padding:24px 20px 80px}
+img.hero{width:100%;image-rendering:pixelated;display:block}
+h1{font-size:34px;margin:22px 0 4px}h2{margin-top:44px;border-bottom:1px solid var(--grid);padding-bottom:6px}
+.sub{color:var(--ink2);font-size:18px}
+.card{border:1px solid var(--grid);border-radius:8px;padding:18px 20px;background:#fff}
+.meta{color:var(--muted);font-size:13px;margin-bottom:8px}
+.text{white-space:pre-wrap;font-family:Georgia,serif;font-size:16.5px}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+button{font:inherit;font-size:14px;padding:7px 12px;border:1px solid var(--grid);border-radius:6px;background:#fff;cursor:pointer}
+button:hover{border-color:var(--blue)}button.right{background:var(--aqua);color:#fff;border-color:var(--aqua)}button.wrong{background:var(--orange);color:#fff;border-color:var(--orange)}
+.reveal{margin-top:14px;font-size:14.5px;color:var(--ink2)}.reveal b{color:var(--ink)}
+.score{font-size:14px;color:var(--ink2);margin:10px 0}
+table{border-collapse:collapse;font-size:12.5px;width:100%;display:block;overflow-x:auto}th,td{border-bottom:1px solid var(--grid);padding:5px 7px;text-align:right}th:first-child,td:first-child{text-align:left}
+a{color:var(--blue)}
+</style></head><body><main>
+<img class="hero" src="https://raw.githubusercontent.com/eforus-overseer/Ghostwriter/main/assets/hero.png" alt="">
+<h1>Ghostwriter</h1>
+<div class="sub">Was this written by a person or a model, and if a model, which one?</div>
+<p>Below are texts from the held-out test split of the <a href="https://github.com/eforus-overseer/Ghostwriter">Ghostwriter</a> matched set: human texts from six domains and continuations or rewrites of the same sources by six small open models. One of them, OLMo 2, was never shown to any detector during training. Guess the author, then see what the detectors said.</p>
+<h2>Who wrote it?</h2>
+<div class="score" id="score"></div>
+<div class="card"><div class="meta" id="meta"></div><div class="text" id="text"></div>
+<div class="btns" id="btns"></div><div class="reveal" id="reveal"></div>
+<div class="btns"><button id="next">Next text &rarr;</button></div></div>
+<h2>AUROC by evaluation set</h2>
+<p>1.0 is a perfect ranking of AI above human text, 0.5 is a coin flip. Full tables, TPR at 1% false-positive rate and attribution results are in the <a href="https://github.com/eforus-overseer/Ghostwriter#results">README</a>.</p>
+<!--TABLE-->
+</main>
+<script>
+const Q=/*QUIZ*/, C=/*CLASSES*/; let i=0, right=0, done=0;
+const $=id=>document.getElementById(id);
+function show(){const q=Q[i%Q.length];$("meta").textContent="domain: "+q.domain;$("text").textContent=q.text;$("reveal").innerHTML="";
+ $("btns").innerHTML="";C.forEach(c=>{const b=document.createElement("button");b.textContent=c;b.onclick=()=>guess(c,b);$("btns").appendChild(b);});}
+function guess(c,b){const q=Q[i%Q.length];if($("reveal").innerHTML)return;done++;const ok=c===q.truth;if(ok)right++;b.className=ok?"right":"wrong";
+ [...$("btns").children].forEach(x=>{if(x.textContent===q.truth)x.className="right"});
+ let h="Written by <b>"+q.truth+"</b>"+(q.decoding?" ("+q.decoding+")":"")+".<br>";
+ for(const [k,v] of Object.entries(q.det)){h+=k==="Binoculars"?k+": score "+v.score+" &rarr; <b>"+(v.ai?"AI":"human")+"</b><br>":k+": P(AI) "+v.p_ai+", attributes it to <b>"+v.guess+"</b><br>";}
+ $("reveal").innerHTML=h;$("score").textContent="You: "+right+" / "+done+" right";}
+$("next").onclick=()=>{i++;show()};show();
+</script></body></html>

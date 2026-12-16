@@ -7,7 +7,7 @@ from common import CLASSES, SEEN_MODELS, HELDOUT_MODEL
 def load(p): return [json.loads(l) for l in open(p)] if os.path.exists(p) else []
 matched = load("data/matched/matched.jsonl"); adv = load("data/matched/adversarial.jsonl"); ext = load("data/external/external_eval.jsonl")
 for r in ext: r["is_ai"] = int(r["label"] == "ai")
-lm = {r["id"]: r for r in load("results/lm_scores.jsonl")}
+lm = {} if os.environ.get("NO_LM") else {r["id"]: r for r in load("results/lm_scores.jsonl")}
 
 hum_test = [r for r in matched if r["split"] == "test" and r["label"] == "human"]
 hum_dom = [r for r in matched if r["split"] == "test_domain" and r["label"] == "human"]

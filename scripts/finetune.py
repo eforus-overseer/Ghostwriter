@@ -10,7 +10,7 @@ from common import CLASSES
 HF, REV = "distilbert/distilroberta-base", "fb53ab8802853c8e4fbdbcd0529f21fc6f459b2b"
 EPOCHS, BS, LR, MAXLEN, SEED = 4, 16, 5e-5, 256, 0
 torch.manual_seed(SEED); random.seed(SEED); np.random.seed(SEED)
-torch.set_num_threads(8)
+torch.set_num_threads(int(os.environ.get("THREADS", "8")))
 def load(p): return [json.loads(l) for l in open(p)]
 matched = load("data/matched/matched.jsonl")
 adv = load("data/matched/adversarial.jsonl") if os.path.exists("data/matched/adversarial.jsonl") else []

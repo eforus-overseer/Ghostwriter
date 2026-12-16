@@ -1,0 +1,36 @@
+{
+ "model": "distilbert/distilroberta-base",
+ "revision": "fb53ab8802853c8e4fbdbcd0529f21fc6f459b2b",
+ "epochs": 4,
+ "batch_size": 16,
+ "lr": 5e-05,
+ "max_len": 256,
+ "best_epoch": 4,
+ "log": [
+  {
+   "epoch": 1,
+   "train_loss": 1.6202469435456681,
+   "val_macro_f1": 0.36604520098637744,
+   "elapsed_s": 243
+  },
+  {
+   "epoch": 2,
+   "train_loss": 1.008499717212295,
+   "val_macro_f1": 0.5313400443006896,
+   "elapsed_s": 466
+  },
+  {
+   "epoch": 3,
+   "train_loss": 0.6347479697776167,
+   "val_macro_f1": 0.591023910378749,
+   "elapsed_s": 687
+  },
+  {
+   "epoch": 4,
+   "train_loss": 0.43939753443206825,
+   "val_macro_f1": 0.6069657359768398,
+   "elapsed_s": 932
+  }
+ ],
+ "train_rows": 1153
+}
