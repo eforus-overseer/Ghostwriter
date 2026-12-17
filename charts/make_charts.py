@@ -21,7 +21,7 @@ SRC = "Ghostwriter runs (results/metrics.json)"
 def save(fig, name, title, subtitle):
     fig.text(0.02, 0.985, title, fontsize=13, fontweight="bold", color=INK, va="top")
     fig.text(0.02, 0.935, subtitle, fontsize=9.5, color=INK_SECONDARY, va="top")
-    fig.text(0.02, 0.01, f"Source: {SRC}", fontsize=8, color=MUTED, va="bottom")
+    fig.text(0.02, -0.035, f"Source: {SRC}", fontsize=8, color=MUTED, va="bottom")
     for ext in ("svg", "png"):
         fig.savefig(os.path.join(OUT, f"{name}.{ext}"), format=ext, bbox_inches="tight", pad_inches=0.25, dpi=160)
     plt.close(fig); print("wrote", name)
@@ -31,7 +31,7 @@ sets = list(M["sets"])
 
 def dotplot(metric, name, title, subtitle, xlabel):
     fig, ax = plt.subplots(figsize=(8.6, 0.42 * len(sets) + 1.9))
-    fig.subplots_adjust(top=0.84, bottom=0.12, left=0.30)
+    fig.subplots_adjust(top=0.84, bottom=0.20, left=0.30)
     ys = np.arange(len(sets))[::-1]
     for i, d in enumerate(dets):
         xs = [M["binary"][d][s][metric] for s in sets]
@@ -40,7 +40,7 @@ def dotplot(metric, name, title, subtitle, xlabel):
     ax.grid(axis="x", color=GRID); ax.grid(axis="y", visible=False)
     ax.set_xlim(0 if metric != "auroc" else 0.3, 1.0); ax.set_xlabel(xlabel)
     if metric == "auroc": ax.axvline(0.5, color=BASELINE, lw=1, ls="--"); ax.text(0.5, ys.max() + 0.6, "chance", color=MUTED, fontsize=8, ha="center")
-    ax.legend(loc="upper center", bbox_to_anchor=(0.35, -0.10), ncol=3, fontsize=8.5)
+    ax.legend(loc="upper center", bbox_to_anchor=(0.35, -0.09), ncol=3, fontsize=8.5)
     save(fig, name, title, subtitle)
 
 dotplot("auroc", "auroc_by_set", "Detection holds in-distribution and falls apart out of it",
@@ -53,7 +53,7 @@ att = M["attribution"]
 best = max(att, key=lambda d: att[d]["ID test"]["macro_f1"])
 for which, tag in (("ID test", "confusion_id"), ("Held-out domain (qa)", "confusion_domain")):
     C = np.array(att[best][which]["confusion"], float); R = C / C.sum(1, keepdims=True)
-    fig, ax = plt.subplots(figsize=(6.6, 5.6)); fig.subplots_adjust(top=0.80)
+    fig, ax = plt.subplots(figsize=(6.6, 5.6)); fig.subplots_adjust(top=0.80, bottom=0.2)
     ax.imshow(R, cmap=SEQ_CMAP, vmin=0, vmax=1)
     for i in range(len(CLASSES)):
         for j in range(len(CLASSES)):
@@ -86,7 +86,7 @@ mt = [json.loads(l) for l in open(os.path.join(ROOT, "data", "matched", "matched
 groups = [("human (ID test)", [r for r in mt if r["split"] == "test" and r["label"] == "human"], C1),
           ("seen generators (ID test)", [r for r in mt if r["split"] == "test" and r["is_ai"]], C2),
           (f"{HELDOUT_MODEL} (unseen)", [r for r in mt if r["split"] == "test_model"], C3)]
-fig, ax = plt.subplots(figsize=(7.6, 4.2)); fig.subplots_adjust(top=0.80)
+fig, ax = plt.subplots(figsize=(7.6, 4.2)); fig.subplots_adjust(top=0.80, bottom=0.16)
 allv = [lm[r["id"]]["binoculars"] for g in groups for r in g[1] if r["id"] in lm]
 bins = np.linspace(np.percentile(allv, 0.5), np.percentile(allv, 99.5), 40)
 for lab, rows, col in groups:
@@ -101,13 +101,15 @@ save(fig, "binoculars_dist", "Machine text sits lower on the Binoculars scale, w
 order = ["train", "val", "test", "test_model", "test_domain", "test_domain_model"]
 cnt = collections.Counter((r["split"], r["label"]) for r in mt)
 labs = ["human"] + [m for m in ["qwen2.5-0.5b", "llama3.2-1b", "gemma3-1b", "smollm2-360m", "tinyllama-1.1b", "olmo2-1b"]]
-fig, ax = plt.subplots(figsize=(8.0, 4.0)); fig.subplots_adjust(top=0.80)
+fig, ax = plt.subplots(figsize=(8.0, 4.0)); fig.subplots_adjust(top=0.80, bottom=0.18)
 bottom = np.zeros(len(order))
 for k, c in enumerate(labs):
     v = np.array([cnt.get((s, c), 0) for s in order])
     ax.bar(order, v, bottom=bottom, color=CATEGORICAL[k], label=c, edgecolor=SURFACE, linewidth=0.6)
     bottom += v
 for i, t in enumerate(bottom): ax.text(i, t + 8, f"{int(t):,}", ha="center", fontsize=8.5, color=INK_SECONDARY)
-ax.set_ylabel("samples"); ax.legend(ncol=4, fontsize=8, loc="upper right")
+ax.set_xticks(range(len(order))); ax.set_xticklabels(["train", "val", "test", "held-out\nmodel", "held-out\ndomain", "held-out\ndomain + model"])
+ax.set_ylabel("samples"); ax.legend(ncol=7, fontsize=8, loc="upper center", bbox_to_anchor=(0.5, 1.0))
+ax.set_ylim(0, max(bottom) * 1.2)
 save(fig, "composition", "The matched set: every human source has a twin from each generator",
      "Samples per split and class (held-out domain = qa, held-out model = olmo2-1b)")

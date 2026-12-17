@@ -8,7 +8,7 @@ from transformers import AutoTokenizer, AutoModelForCausalLM
 
 OBS = ("tiiuae/Falcon3-1B-Base", "cb37ef3559b157b5c9d9226296ba01a5162da1f7")
 PERF = ("tiiuae/Falcon3-1B-Instruct", "28ba2251970a01dd1edc7ba7dad2eb71216ccfdf")
-MAXTOK, BS = 256, 4
+MAXTOK, BS = 256, 8
 torch.set_num_threads(int(os.environ.get("THREADS", "8")))
 
 def load(m):
