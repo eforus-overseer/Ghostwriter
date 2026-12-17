@@ -6,11 +6,31 @@
 
 Most AI-text benchmarks pair human texts from one corpus with machine texts from another prompt or generator, so part of what a detector learns is the source, the topic or the formatting. Ghostwriter builds a **matched** set instead: 480 human texts from six domains, and for every one of them a text written by each of **six small open models** from six labs, under the same prompt template, at a matched length, with decoding varied. Splits are by source text, so a human text and all of its machine twins always stay together. On top of that come a held-out domain, a held-out generator, a robustness slice and evaluation-only slices of **MAGE** and **RAID**.
 
-Six detectors are compared on binary detection (human vs AI) and four of them also on six-way attribution (human + five seen generators): zero-shot log-perplexity and Binoculars, stylometry, TF-IDF, a logistic regression on the language-model scores, and a fine-tuned DistilRoBERTa. Everything runs on an 8-core CPU.
+A [live demo](https://eforus-overseer.github.io/Ghostwriter/#demo) on the project page runs the TF-IDF + LR detector in the browser on any pasted text. Six detectors are compared on binary detection (human vs AI) and four of them also on six-way attribution (human + five seen generators): zero-shot log-perplexity and Binoculars, stylometry, TF-IDF, a logistic regression on the language-model scores, and a fine-tuned DistilRoBERTa. Everything runs on an 8-core CPU.
 
 ## Results
 
 Every number here comes from results/metrics.json (written by scripts/evaluate.py). The full tables, including accuracy, macro-F1, false-positive rates, bootstrap intervals, per-generator recall, per-domain AUROC, per-attack RAID AUROC and all confusion matrices, are in [results/RESULTS.md](results/RESULTS.md).
+
+### Binary detection: AUROC
+
+### Evaluation sets: what each column means
+
+Each column of the results tables is one evaluation set. The first six come from the Ghostwriter matched set; the last five are slices of public benchmarks used only for evaluation. Sizes are texts (human / AI), from results/metrics.json. The same glossary is on the [project page](https://eforus-overseer.github.io/Ghostwriter/#sets).
+
+| evaluation set | group | texts | human / AI | what is in it | seen during training? | what it tests |
+|---|---|---:|---:|---|---|---|
+| **ID test** | Matched set | 913 | 160 / 753 | Held-out sources from the five training domains (news, Wikipedia, arXiv abstracts, reviews, short stories), with their twins from the five generators seen in training (Qwen2.5, Llama 3.2, Gemma 3, SmolLM2, TinyLlama). | Domains and generators seen; these source texts were not used for training. | Baseline: detection when domain and generator match training. |
+| **Held-out domain (qa)** | Held-out split | 456 | 80 / 376 | The Stack Exchange (qa) domain: its 80 human answers and their twins from the five seen generators. | Domain never seen in training; generators seen. | Generalisation to a new domain. |
+| **Held-out model (olmo2-1b)** | Held-out split | 557 | 160 / 397 | Texts written by OLMo 2 for the in-distribution test sources, plus the 160 human texts of the ID test. | Generator never seen in training; domains seen. | Generalisation to a new generator. |
+| **Held-out domain + model** | Held-out split | 160 | 80 / 80 | OLMo 2 texts for the Stack Exchange sources, plus the 80 Stack Exchange human texts. | Neither the domain nor the generator was seen in training. | Both shifts at once. |
+| **Adversarial: paraphrase** | Robustness slice | 280 | 160 / 120 | 120 AI texts from the ID test (24 per seen generator) paraphrased by Granite 3.3 2B Instruct, a model outside the generator pool, against the 160 unedited human ID-test texts. | The paraphraser was never seen. | Robustness to paraphrase by an outside model. |
+| **Adversarial: typo/drop edits** | Robustness slice | 280 | 160 / 120 | The same 120 AI texts and all 160 human ID-test texts, each lightly noised: about 2.5% of words get two adjacent letters swapped and about 2.5% are deleted. Both classes are edited. | Edit type not used in training. | Robustness to typos and dropped words. |
+| **MAGE test** | Public benchmark | 600 | 300 / 300 | Sample of the MAGE benchmark test split: human and machine texts across 10 domains and 27 generators, written as continuations, topical or specified generations. | Evaluation only; never used for training or thresholds. | Transfer to a public multi-generator benchmark. |
+| **MAGE OOD GPT-4** | Public benchmark | 595 | 300 / 295 | MAGE out-of-distribution GPT-4 set: GPT-4 texts on CNN, DialogSum, IMDb and PubMed, against human texts from the same sources. | Evaluation only; GPT-4 is not among the generators. | Transfer to a frontier model on other domains. |
+| **MAGE OOD GPT-4 paraphrased** | Public benchmark | 598 | 300 / 298 | The same MAGE GPT-4 set after the GPT-4 texts were paraphrased, against the original human texts. | Evaluation only. | Transfer to paraphrased frontier-model text. |
+| **RAID clean** | Public benchmark | 840 | 400 / 440 | Sample of RAID without attacks: 400 human texts (all abstracts) and 40 texts from each of 11 RAID generators. | Evaluation only. | Transfer to RAID's generators without attacks. |
+| **RAID attacked** | Public benchmark | 660 | 330 / 330 | RAID texts under one of 11 attacks (paraphrase, synonym swap, homoglyphs, misspellings, whitespace and others), 30 human and 30 AI per attack. Attacks hit both classes. | Evaluation only. | Transfer under adversarial edits. |
 
 ### Binary detection: AUROC
 
@@ -129,6 +149,7 @@ python scripts/finetune.py              # DistilRoBERTa
 python scripts/evaluate.py              # results/metrics.json, results/RESULTS.md
 python charts/make_charts.py
 python scripts/build_site.py            # docs/index.html
+python scripts/export_demo_model.py     # docs/assets/demo_model.json for the in-browser live demo
 ```
 
 Versions used: CPU torch 2.16.0, transformers 5.27.1, scikit-learn 1.10.0, datasets 5.2.0.

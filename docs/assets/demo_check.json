@@ -1,0 +1,163 @@
+[
+ {
+  "id": "review-008-human",
+  "label": "human",
+  "text": "It's the principle!! Release this like a normal CD and I will buy it or I will go to ITunes and download and have freedom with the music. That's after I find a way to get rid of the virus this thing infected my PC with. My computer has since been hacked. Sell me a virus and you can keep it, I will never buy garbage with this kind of software attached again (no matter who the artist)!!",
+  "p_ai": 0.13357665791369122,
+  "probs": [
+   0.6604771069533195,
+   0.05421955124715229,
+   0.05376230438431759,
+   0.009529142965131803,
+   0.15057098795496265,
+   0.07144090649511607
+  ],
+  "stored_p_ai": 0.13357665762273963,
+  "stored_probs": [
+   0.6604771122672777,
+   0.05421954965325651,
+   0.05376230374461599,
+   0.009529142641308977,
+   0.1505709850474535,
+   0.0714409066460873
+  ]
+ },
+ {
+  "id": "wiki-030-qwen2.5-0.5b",
+  "label": "qwen2.5-0.5b",
+  "text": "The Battle of Orthez saw France vying with other European powers for control over the Italian peninsula in the early 16th century. The conflict pitted French forces led by King Francis I against Protestantist armies from the Holy Roman Empire and the Republic of Genoa. The battle ultimately turned in favor of the French, leading to the eventual defeat of Francis and his alliance, as well as the rise of Charles de Foucauld, who would later become Duke of Boulogne. This victory marked a significant shift in European power dynamics after centuries of Catholic influence.",
+  "p_ai": 0.9277742866077109,
+  "probs": [
+   0.2000587174809877,
+   0.08288850538873085,
+   0.20388152789382855,
+   0.1410513963757369,
+   0.15756169562386438,
+   0.21455815723685173
+  ],
+  "stored_p_ai": 0.9277742866710751,
+  "stored_probs": [
+   0.20005871780789644,
+   0.08288850463888217,
+   0.20388152796874875,
+   0.14105139522279483,
+   0.1575616966986415,
+   0.21455815766303626
+  ]
+ },
+ {
+  "id": "abstract-013-llama3.2-1b",
+  "label": "llama3.2-1b",
+  "text": "We investigate capillary ordering and layering transitions in two-dimensional (2D) hard-rod fluids, characterized by their non-uniform density profiles and surface tension gradients. Using numerical simulations with periodic boundary conditions, we study how these systems transition from disordered to ordered states as temperature is varied across different regimes. Our results show that for low temperatures, the system exhibits a phase transition at a critical temperature Tc, where the fluid's density profile undergoes a significant change due to capillary forces. As temperature increases beyond Tc, the fluid enters an ordered state, exhibiting layered structures with distinct regions of high and low density. We analyze the evolution of the fluid's structure and properties using various metrics, including the mean squared displacement, radial distribution function, and surface tension. By comparing our findings with experimental data on similar systems, we assess the predictive power of our model and discuss potential implications for understanding complex fluid behavior under thermal fluctuations. Theoretical insights into the interplay between thermodynamic variables and structural changes are provided, shedding light on the intricate relationships governing the dynamics of soft matter systems.",
+  "p_ai": 0.9959837863558586,
+  "probs": [
+   0.02051092918140264,
+   0.3022895866316746,
+   0.579578328897405,
+   0.04824250800875131,
+   0.017109619332240124,
+   0.03226902794852654
+  ],
+  "stored_p_ai": 0.9959837865922468,
+  "stored_probs": [
+   0.020510928400541476,
+   0.3022895910310485,
+   0.579578326828421,
+   0.04824250750916397,
+   0.017109618935943004,
+   0.03226902729488195
+  ]
+ },
+ {
+  "id": "review-019-gemma3-1b",
+  "label": "gemma3-1b",
+  "text": "\"Absolutely breathtaking! This isn't just a movie; it's an experience. 'The Brushstroke' completely captivated me with its stunning visuals and deeply moving story. It delves into the soul of every master painter I've ever encountered - from Van Gogh's turbulent genius to Frida Kahlo's raw emotion. The cinematography is simply gorgeous, perfectly capturing the intensity and vulnerability behind each brushstroke. What truly elevates this film is its thoughtful examination of creativity, loss, and the enduring power of artistic expression. It doesn't shy away from difficult questions but presents them with grace and sensitivity. Seriously, if you appreciate beauty, history, and the human spirit, you *need* to see 'The Brushstroke'. A masterpiece that will stay with you long after the credits roll. Highly recommended!\" - Sarah M.",
+  "p_ai": 0.9795779126233194,
+  "probs": [
+   0.04833948284005537,
+   0.06536864126345182,
+   0.041039596466828844,
+   0.7946710061638029,
+   0.024954249640979774,
+   0.0256270236248812
+  ],
+  "stored_p_ai": 0.9795779125850119,
+  "stored_probs": [
+   0.048339482432145586,
+   0.06536864155860936,
+   0.04103959654723122,
+   0.7946710066677737,
+   0.0249542488977782,
+   0.025627023896461893
+  ]
+ },
+ {
+  "id": "abstract-020-smollm2-360m",
+  "label": "smollm2-360m",
+  "text": "The K-GdO3 graphitic structure was studied using high-resolution X-ray diffraction and neutron scattering techniques to determine its electronic properties. The results showed that the K atoms occupy the interstitial sites of the GdO3 crystal lattice with an average occupancy of around 40%. This suggests that the K atoms play a crucial role in stabilizing the GdO3 crystal structure through their interactions with the oxygen vacancies present at the edges of the crystal. Additionally, the DFT simulations revealed that the K atoms contribute significantly to the bandgap energy of the GdO3 material, which has implications for its potential applications as a new type of superconductor or semiconductor.",
+  "p_ai": 0.9918915333212079,
+  "probs": [
+   0.06507958998431124,
+   0.3318256094184406,
+   0.24370314897248627,
+   0.06795297753883506,
+   0.10909133929472228,
+   0.18234733479120463
+  ],
+  "stored_p_ai": 0.9918915339682017,
+  "stored_probs": [
+   0.06507958722864367,
+   0.33182561575712827,
+   0.24370315097011322,
+   0.06795297691288142,
+   0.1090913378832275,
+   0.18234733124800595
+  ]
+ },
+ {
+  "id": "wiki-045-tinyllama-1.1b",
+  "label": "tinyllama-1.1b",
+  "text": "In Utero The human fetus is a unique and intricate organism that develops in the womb, growing and maturing within the confines of the mother's body. This unparalleled journey, which begins at conception and culminates in birth, is a fascinating and complex process that is essential to our understanding of the human body and its evolution. As a result of this unique development, the fetus is an integral part of the mother's body, interacting with the mother's tissues and organs as it grows and develops. The fetus's physiological and psychological needs are met by the mother's body, and the mother's body is transformed and adapted to support the fetus's growth and development. The human fetus is born at the end of the first trimester, when the umbilical cord is attached to the mother's womb. This developmental milestone is marked by a variety of physical, emotional, and cognitive changes, including the appearance of the baby in the mother's womb, the birth of the placenta, and the birth of the baby. The human fetus is born with a unique set of organs, including the heart, lung, and liver, as well as the nervous and immune systems that are essential for survival.",
+  "p_ai": 0.9876678878361952,
+  "probs": [
+   0.06387060262720737,
+   0.1871278255957861,
+   0.42716774611782277,
+   0.04123765206811257,
+   0.12807388099291733,
+   0.1525222925981539
+  ],
+  "stored_p_ai": 0.9876678879107188,
+  "stored_probs": [
+   0.06387060175996218,
+   0.1871278246975321,
+   0.4271677476313652,
+   0.04123765206689075,
+   0.12807387949166887,
+   0.15252229435258088
+  ]
+ },
+ {
+  "id": "news-027-olmo2-1b",
+  "label": "olmo2-1b",
+  "text": "Clattenburg, 42, has been in charge of several key matches during the tournament so far, and has a reputation for maintaining order and fairness in high-pressure situations. The choice of English referees for the match is notable, as it further cements England's involvement in European club football's elite competition. The five assistants Clattenburg will be assisted by come from the Premier League, reflecting the domestic league's growing influence on the sport's international stage. This selection ensures that experienced officials with a deep understanding of the nuances of English football are on the pitch to oversee the match. The match is expected to be a high-scoring affair, given the attacking styles of both PSG and Barcelona. Clattenburg's experience will be invaluable in managing such a high-octane game, while the English refereeing team brings a level of expertise that is deeply rooted in the traditions and competitive nature of English football. The presence of English referees also reflects a broader trend in European club competitions, where there's been a growing emphasis on local talent to ensure fair play and to maintain the competitive edge of the elite leagues.",
+  "p_ai": 0.9981302787580576,
+  "probs": [
+   0.0370489020382864,
+   0.4047757394340169,
+   0.266389095701847,
+   0.09259762712998575,
+   0.06705438410848728,
+   0.1321342515873766
+  ],
+  "stored_p_ai": 0.9981302787296581,
+  "stored_probs": [
+   0.03704890174410504,
+   0.40477573827446917,
+   0.2663890966960162,
+   0.09259762769632263,
+   0.06705438304684312,
+   0.13213425254224395
+  ]
+ }
+]

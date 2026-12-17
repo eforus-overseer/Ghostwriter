@@ -1,0 +1,30 @@
+{
+ "ID test": {
+  "n": 913,
+  "refit_vs_stored_max_abs_diff": 3.743672039036028e-13,
+  "auroc_sklearn": 0.9774900398406373,
+  "auroc_export": 0.9774900398406373,
+  "binary_acc_at_thr_sklearn": 0.9167579408543264,
+  "binary_acc_at_thr_export": 0.9167579408543264,
+  "attr_acc_sklearn": 0.6823658269441402,
+  "attr_acc_export": 0.6823658269441402,
+  "export_vs_sklearn_max_abs_p_ai": 1.3251546859827101e-08,
+  "export_vs_sklearn_max_abs_attr_prob": 1.2221801459766368e-08,
+  "binary_label_flips": 0,
+  "attr_label_flips": 0
+ },
+ "Held-out domain (qa)": {
+  "n": 456,
+  "refit_vs_stored_max_abs_diff": 3.518296765037121e-13,
+  "auroc_sklearn": 0.9579122340425531,
+  "auroc_export": 0.9579122340425531,
+  "binary_acc_at_thr_sklearn": 0.8070175438596491,
+  "binary_acc_at_thr_export": 0.8070175438596491,
+  "attr_acc_sklearn": 0.5197368421052632,
+  "attr_acc_export": 0.5197368421052632,
+  "export_vs_sklearn_max_abs_p_ai": 1.983501018987255e-08,
+  "export_vs_sklearn_max_abs_attr_prob": 9.729151706494577e-09,
+  "binary_label_flips": 0,
+  "attr_label_flips": 0
+ }
+}
