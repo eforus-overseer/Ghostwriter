@@ -1,0 +1,8 @@
+{
+  "C_binary": 30.0,
+  "val_auroc": 0.99004375,
+  "C_attr": 10.0,
+  "val_macro_f1": 0.8440719260556019,
+  "n_char_feats": 120000,
+  "n_word_feats": 80000
+}

@@ -95,3 +95,41 @@ MAGE labels are 1 = human, 0 = machine (checked against the `src` column). The R
 ## Licenses
 
 Code: MIT. Each text keeps the license of its source dataset (table above); generated texts are additionally subject to the generator's license (Llama 3.2 Community License and Gemma terms for those two models). Wikipedia and Stack Exchange derived rows are CC BY-SA.
+
+<!-- V2_CARD_START -->
+---
+
+# Ghostwriter v2: Frontier Multi-Lab Dataset Card
+
+## Overview
+
+Ghostwriter v2 extends v1 from small CPU-runnable open models (0.36B–1.5B) to modern 2025–2026 frontier models across five classes (`human`, `openai`, `anthropic`, `google`, `open_models`), built strictly without leaking external benchmarks into training. Raw source corpora are kept untracked/gitignored (`data_v2/`, `v2_frontier/`); `scripts/v2/build_v2_dataset.py` deterministically reproduces every split.
+
+## Splits and Sizes
+
+| File / Track | Split | Rows | Class balance |
+|---|---|---:|---|
+| `main_v2.jsonl` | `train` | 12,500 | 2,500 per class (`human`, `openai`, `anthropic`, `google`, `open_models`) |
+| `main_v2.jsonl` | `val` | 2,000 | 400 per class |
+| `main_v2.jsonl` | `id_test` | 2,500 | 500 per class |
+| `external_v2.jsonl` | 12 held-out sets | 11,696 | Strictly held out (TextSight 2026, CoAI bench, EditLens Enron/Llama/Edited, MAGE, RAID, v1 ID test) |
+| `ntl_attr.jsonl` | `train` / `val` / `test` | 12,000 / 2,000 / 4,000 | AI-only 4-lab frontier attribution (`openai`, `anthropic`, `google`, `open_models`), 16 unseen 2026 models, split by `prompt_group` |
+
+## Source Corpora & Licenses
+
+| Source | Role in v2 | Models used | Domains | License / caveats |
+|---|---|---|---|---|
+| `ml-resources/editlens_iclr` (mirror of `pangram/editlens_iclr`) | Train / Val / ID test + held-out `test_enron`, `test_llama`, `ai_edited` | `human`, `gpt-4.1-2025-04-14`, `claude-sonnet-4-20250514`, `gemini-2.5-flash`; held-out `Llama-3.3-70B-Instruct-Turbo` | Reddit WritingPrompts, News, FineWeb-Edu, Amazon/Google reviews; held-out Enron emails | Non-commercial research terms on original card; raw text is not redistributed in this repo. |
+| `coai/ai-text-detection-training` | Train / Val / ID test | `human`, `openai/gpt-5-nano`, `anthropic/claude-haiku-4.5`, `google/gemini-3-flash-preview`, `gpt-oss-120b` | arXiv abstracts | License not stated on card; raw text not redistributed. |
+| `coai/ai-text-detection-benchmark` | **Strictly held-out external eval** (1,190 rows) | `human`, `anthropic/claude-opus-4.5`, `anthropic/claude-sonnet-4.5`, `google/gemini-3-pro-preview`, `openai/gpt-5.2-chat` | arXiv Dec 2017 abstracts | External evaluation only. |
+| `WUJUNCHAO/DetectRL-X` (English `Wiki` & `Academic` only) | Train / Val / ID test | `human`, `gpt-4o`, `gemini-2.5-flash`, `deepseek-v3`, `qwen-max` | Wikipedia, Academic (News & SEO/Webtext excluded due to prompt prefix leakage and product-spec spam) | MIT |
+| `textsightai/ai-text-detection-benchmark-2026` | **Strictly held-out external eval** (700 rows) | `human` (Wiki pre-2022, PMC non-Anglophone, pre-1940 literature control), `claude-opus-5`, `claude-haiku-4-5`, `gpt-4.1`, `gpt-oss-120b`, `qwen-3.8-27b` | Encyclopedic, academic, literature | CC BY-SA 4.0 |
+| `crtproduction/name-that-llm-open-pool` (Kaggle) | AI-only 4-lab attribution track (18,000 clean rows) | 16–18 models (2025–26): GPT-5.5/5.6/6, Claude 4.6/4.8/5/Fable, Gemini 3.1/3.6/3.7/3.8, GLM-5.3, Kimi-K3, Qwen3.8-Max | Short prompt responses | CC BY-SA 4.0; all proxy-flagged (`flag_kb_proxy`, `flag_kb_proxy_after_ruling`, `flag_near_train_prompt`) rows excluded. |
+| Ghostwriter v1 (`data/matched`, `data/external`) | Train/Val small-model slice (`open_models`) + held-out MAGE/RAID/v1 ID test | 6 small open models + MAGE/RAID | 6 domains + MAGE/RAID | Same as v1 above. |
+
+## Leakage Controls & Normalization
+
+1. **Identical markdown & artifact stripping (`scripts/v2/common_v2.py:normalize_v2`):** In EditLens, `**bold**` appeared in 54.1% of Claude Sonnet 4 rows, 34.3% of GPT-4.1, and 25.6% of Gemini 2.5 Flash vs. 2.3% of humans (headings `# ` in 5.5–10.4% AI vs. 0% human). CoAI had 96 rows beginning with the truncation artifact `hrase.`. `normalize_v2()` strips markdown headings, bold/italic markers, horizontal rules, bullets, code ticks, and `hrase.` identically on every text (human and AI, train and eval) before truncation to 250 words (dropping texts <25 words).
+2. **Source-group splitting:** EditLens uses disjoint `source_id` splits; DetectRL-X groups by human source hash; Kaggle NTL splits strictly by `prompt_group`.
+3. **Global hash deduplication:** SHA-256 of normalized lowercase alphanumerics is reserved for all external sets before sampling train/val/test. Verified overlaps: `train_val = 0`, `train_test = 0`, `train_ext = 0`, `val_ext = 0`.
+<!-- V2_CARD_END -->

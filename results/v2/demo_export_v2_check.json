@@ -1,0 +1,13 @@
+{
+  "n_features": 85000,
+  "bytes": 3867430,
+  "id_test_n": 2500,
+  "auroc_compact_sklearn": 0.9901,
+  "auroc_compact_export": 0.9901,
+  "attr_acc_compact_sklearn": 0.8408,
+  "attr_acc_compact_export": 0.8408,
+  "max_abs_p_ai_diff": 2.540173282827851e-08,
+  "max_abs_prob_diff": 2.7394597923446895e-08,
+  "binary_flips": 0,
+  "attr_flips": 0
+}

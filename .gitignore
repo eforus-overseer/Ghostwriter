@@ -7,3 +7,8 @@ install.log
 __pycache__/
 *.pyc
 README.template.md
+v2_frontier/
+data_v2/
+models/v2/
+PROGRESS_V2.md
+v2_dataset_audit.md

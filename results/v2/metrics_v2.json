@@ -1,0 +1,1573 @@
+{
+  "classes": [
+    "human",
+    "openai",
+    "anthropic",
+    "google",
+    "open_models"
+  ],
+  "sets": {
+    "v2 ID test": {
+      "n": 2500,
+      "n_human": 500,
+      "n_ai": 2000
+    },
+    "TextSight 2026 (honest)": {
+      "n": 394,
+      "n_human": 338,
+      "n_ai": 56
+    },
+    "TextSight 2026 (lit control)": {
+      "n": 362,
+      "n_human": 306,
+      "n_ai": 56
+    },
+    "CoAI frontier benchmark": {
+      "n": 1190,
+      "n_human": 595,
+      "n_ai": 595
+    },
+    "EditLens Enron (held-out domain)": {
+      "n": 2000,
+      "n_human": 1000,
+      "n_ai": 1000
+    },
+    "EditLens Llama-3.3-70B (unseen model)": {
+      "n": 2000,
+      "n_human": 1000,
+      "n_ai": 1000
+    },
+    "EditLens AI-edited": {
+      "n": 1600,
+      "n_human": 800,
+      "n_ai": 800
+    },
+    "MAGE test": {
+      "n": 600,
+      "n_human": 300,
+      "n_ai": 300
+    },
+    "MAGE OOD GPT-4": {
+      "n": 595,
+      "n_human": 300,
+      "n_ai": 295
+    },
+    "MAGE OOD GPT-4 paraphrased": {
+      "n": 598,
+      "n_human": 300,
+      "n_ai": 298
+    },
+    "RAID clean": {
+      "n": 840,
+      "n_human": 400,
+      "n_ai": 440
+    },
+    "RAID attacked": {
+      "n": 660,
+      "n_human": 330,
+      "n_ai": 330
+    },
+    "v1 ID test (small open models)": {
+      "n": 913,
+      "n_human": 160,
+      "n_ai": 753
+    }
+  },
+  "binary": {
+    "Stylometry + LR (v2)": {
+      "val_threshold": 0.33710028465151404,
+      "v2 ID test": {
+        "n": 2500,
+        "auroc": 0.938,
+        "tpr_at_1fpr": 0.4155,
+        "tpr_at_5fpr": 0.726,
+        "accuracy": 0.9024,
+        "macro_f1": 0.8466,
+        "fpr_at_val_thr": 0.252,
+        "tpr_at_val_thr": 0.941,
+        "auroc_ci95": [
+          0.9273,
+          0.9484
+        ]
+      },
+      "TextSight 2026 (honest)": {
+        "n": 394,
+        "auroc": 0.9099,
+        "tpr_at_1fpr": 0.0536,
+        "tpr_at_5fpr": 0.5357,
+        "accuracy": 0.7792,
+        "macro_f1": 0.6972,
+        "fpr_at_val_thr": 0.2426,
+        "tpr_at_val_thr": 0.9107,
+        "auroc_ci95": [
+          0.8693,
+          0.9415
+        ]
+      },
+      "TextSight 2026 (lit control)": {
+        "n": 362,
+        "auroc": 0.973,
+        "tpr_at_1fpr": 0.6786,
+        "tpr_at_5fpr": 0.875,
+        "accuracy": 0.9227,
+        "macro_f1": 0.8687,
+        "fpr_at_val_thr": 0.0752,
+        "tpr_at_val_thr": 0.9107
+      },
+      "CoAI frontier benchmark": {
+        "n": 1190,
+        "auroc": 0.8627,
+        "tpr_at_1fpr": 0.2504,
+        "tpr_at_5fpr": 0.4605,
+        "accuracy": 0.6824,
+        "macro_f1": 0.6592,
+        "fpr_at_val_thr": 0.5782,
+        "tpr_at_val_thr": 0.9429,
+        "auroc_ci95": [
+          0.8432,
+          0.8839
+        ]
+      },
+      "EditLens Enron (held-out domain)": {
+        "n": 2000,
+        "auroc": 0.8939,
+        "tpr_at_1fpr": 0.315,
+        "tpr_at_5fpr": 0.579,
+        "accuracy": 0.773,
+        "macro_f1": 0.7663,
+        "fpr_at_val_thr": 0.058,
+        "tpr_at_val_thr": 0.604,
+        "auroc_ci95": [
+          0.8806,
+          0.9081
+        ]
+      },
+      "EditLens Llama-3.3-70B (unseen model)": {
+        "n": 2000,
+        "auroc": 0.8992,
+        "tpr_at_1fpr": 0.161,
+        "tpr_at_5fpr": 0.457,
+        "accuracy": 0.823,
+        "macro_f1": 0.8229,
+        "fpr_at_val_thr": 0.156,
+        "tpr_at_val_thr": 0.802,
+        "auroc_ci95": [
+          0.8844,
+          0.9124
+        ]
+      },
+      "EditLens AI-edited": {
+        "n": 1600,
+        "auroc": 0.7797,
+        "tpr_at_1fpr": 0.1412,
+        "tpr_at_5fpr": 0.3187,
+        "accuracy": 0.6944,
+        "macro_f1": 0.6875,
+        "fpr_at_val_thr": 0.1575,
+        "tpr_at_val_thr": 0.5463
+      },
+      "MAGE test": {
+        "n": 600,
+        "auroc": 0.5574,
+        "tpr_at_1fpr": 0.0633,
+        "tpr_at_5fpr": 0.1533,
+        "accuracy": 0.5933,
+        "macro_f1": 0.5685,
+        "fpr_at_val_thr": 0.1667,
+        "tpr_at_val_thr": 0.3533
+      },
+      "MAGE OOD GPT-4": {
+        "n": 595,
+        "auroc": 0.7062,
+        "tpr_at_1fpr": 0.0847,
+        "tpr_at_5fpr": 0.1627,
+        "accuracy": 0.6336,
+        "macro_f1": 0.6232,
+        "fpr_at_val_thr": 0.2067,
+        "tpr_at_val_thr": 0.4712,
+        "auroc_ci95": [
+          0.6585,
+          0.7457
+        ]
+      },
+      "MAGE OOD GPT-4 paraphrased": {
+        "n": 598,
+        "auroc": 0.7358,
+        "tpr_at_1fpr": 0.057,
+        "tpr_at_5fpr": 0.1342,
+        "accuracy": 0.6605,
+        "macro_f1": 0.6542,
+        "fpr_at_val_thr": 0.2067,
+        "tpr_at_val_thr": 0.5268
+      },
+      "RAID clean": {
+        "n": 840,
+        "auroc": 0.4277,
+        "tpr_at_1fpr": 0.0636,
+        "tpr_at_5fpr": 0.1091,
+        "accuracy": 0.469,
+        "macro_f1": 0.4676,
+        "fpr_at_val_thr": 0.4525,
+        "tpr_at_val_thr": 0.3977,
+        "auroc_ci95": [
+          0.3893,
+          0.4675
+        ]
+      },
+      "RAID attacked": {
+        "n": 660,
+        "auroc": 0.5766,
+        "tpr_at_1fpr": 0.0152,
+        "tpr_at_5fpr": 0.0242,
+        "accuracy": 0.6015,
+        "macro_f1": 0.5931,
+        "fpr_at_val_thr": 0.2545,
+        "tpr_at_val_thr": 0.4576
+      },
+      "v1 ID test (small open models)": {
+        "n": 913,
+        "auroc": 0.8606,
+        "tpr_at_1fpr": 0.3586,
+        "tpr_at_5fpr": 0.6335,
+        "accuracy": 0.7207,
+        "macro_f1": 0.6693,
+        "fpr_at_val_thr": 0.0688,
+        "tpr_at_val_thr": 0.676
+      }
+    },
+    "TF-IDF + LR (v2)": {
+      "val_threshold": 0.4148731661363222,
+      "v2 ID test": {
+        "n": 2500,
+        "auroc": 0.9909,
+        "tpr_at_1fpr": 0.849,
+        "tpr_at_5fpr": 0.9615,
+        "accuracy": 0.966,
+        "macro_f1": 0.9469,
+        "fpr_at_val_thr": 0.084,
+        "tpr_at_val_thr": 0.9785,
+        "auroc_ci95": [
+          0.9878,
+          0.9939
+        ]
+      },
+      "TextSight 2026 (honest)": {
+        "n": 394,
+        "auroc": 0.9651,
+        "tpr_at_1fpr": 0.6786,
+        "tpr_at_5fpr": 0.8214,
+        "accuracy": 0.8376,
+        "macro_f1": 0.76,
+        "fpr_at_val_thr": 0.1805,
+        "tpr_at_val_thr": 0.9464,
+        "auroc_ci95": [
+          0.937,
+          0.9846
+        ]
+      },
+      "TextSight 2026 (lit control)": {
+        "n": 362,
+        "auroc": 0.988,
+        "tpr_at_1fpr": 0.875,
+        "tpr_at_5fpr": 0.9286,
+        "accuracy": 0.942,
+        "macro_f1": 0.8997,
+        "fpr_at_val_thr": 0.0588,
+        "tpr_at_val_thr": 0.9464
+      },
+      "CoAI frontier benchmark": {
+        "n": 1190,
+        "auroc": 0.9753,
+        "tpr_at_1fpr": 0.6975,
+        "tpr_at_5fpr": 0.8874,
+        "accuracy": 0.8723,
+        "macro_f1": 0.871,
+        "fpr_at_val_thr": 0.2252,
+        "tpr_at_val_thr": 0.9697,
+        "auroc_ci95": [
+          0.9686,
+          0.9818
+        ]
+      },
+      "EditLens Enron (held-out domain)": {
+        "n": 2000,
+        "auroc": 0.9687,
+        "tpr_at_1fpr": 0.539,
+        "tpr_at_5fpr": 0.845,
+        "accuracy": 0.8845,
+        "macro_f1": 0.8838,
+        "fpr_at_val_thr": 0.04,
+        "tpr_at_val_thr": 0.809,
+        "auroc_ci95": [
+          0.9623,
+          0.975
+        ]
+      },
+      "EditLens Llama-3.3-70B (unseen model)": {
+        "n": 2000,
+        "auroc": 0.9963,
+        "tpr_at_1fpr": 0.934,
+        "tpr_at_5fpr": 0.985,
+        "accuracy": 0.97,
+        "macro_f1": 0.97,
+        "fpr_at_val_thr": 0.04,
+        "tpr_at_val_thr": 0.98,
+        "auroc_ci95": [
+          0.9948,
+          0.9978
+        ]
+      },
+      "EditLens AI-edited": {
+        "n": 1600,
+        "auroc": 0.8313,
+        "tpr_at_1fpr": 0.3013,
+        "tpr_at_5fpr": 0.4813,
+        "accuracy": 0.7125,
+        "macro_f1": 0.6943,
+        "fpr_at_val_thr": 0.0437,
+        "tpr_at_val_thr": 0.4688
+      },
+      "MAGE test": {
+        "n": 600,
+        "auroc": 0.4795,
+        "tpr_at_1fpr": 0.0033,
+        "tpr_at_5fpr": 0.0533,
+        "accuracy": 0.4783,
+        "macro_f1": 0.3894,
+        "fpr_at_val_thr": 0.14,
+        "tpr_at_val_thr": 0.0967
+      },
+      "MAGE OOD GPT-4": {
+        "n": 595,
+        "auroc": 0.8502,
+        "tpr_at_1fpr": 0.1424,
+        "tpr_at_5fpr": 0.4644,
+        "accuracy": 0.7429,
+        "macro_f1": 0.7392,
+        "fpr_at_val_thr": 0.1467,
+        "tpr_at_val_thr": 0.6305,
+        "auroc_ci95": [
+          0.8176,
+          0.8783
+        ]
+      },
+      "MAGE OOD GPT-4 paraphrased": {
+        "n": 598,
+        "auroc": 0.8556,
+        "tpr_at_1fpr": 0.1409,
+        "tpr_at_5fpr": 0.4765,
+        "accuracy": 0.7542,
+        "macro_f1": 0.7516,
+        "fpr_at_val_thr": 0.1467,
+        "tpr_at_val_thr": 0.6544
+      },
+      "RAID clean": {
+        "n": 840,
+        "auroc": 0.6545,
+        "tpr_at_1fpr": 0.1273,
+        "tpr_at_5fpr": 0.2386,
+        "accuracy": 0.6143,
+        "macro_f1": 0.5998,
+        "fpr_at_val_thr": 0.155,
+        "tpr_at_val_thr": 0.4045,
+        "auroc_ci95": [
+          0.6158,
+          0.6892
+        ]
+      },
+      "RAID attacked": {
+        "n": 660,
+        "auroc": 0.6317,
+        "tpr_at_1fpr": 0.0758,
+        "tpr_at_5fpr": 0.2061,
+        "accuracy": 0.5924,
+        "macro_f1": 0.5801,
+        "fpr_at_val_thr": 0.2364,
+        "tpr_at_val_thr": 0.4212
+      },
+      "v1 ID test (small open models)": {
+        "n": 913,
+        "auroc": 0.961,
+        "tpr_at_1fpr": 0.745,
+        "tpr_at_5fpr": 0.8632,
+        "accuracy": 0.8784,
+        "macro_f1": 0.8269,
+        "fpr_at_val_thr": 0.05,
+        "tpr_at_val_thr": 0.8632
+      }
+    },
+    "DistilRoBERTa fine-tuned (v2)": {
+      "val_threshold": 0.9749242067337036,
+      "v2 ID test": {
+        "n": 2500,
+        "auroc": 0.991,
+        "tpr_at_1fpr": 0.876,
+        "tpr_at_5fpr": 0.9645,
+        "accuracy": 0.968,
+        "macro_f1": 0.9497,
+        "fpr_at_val_thr": 0.088,
+        "tpr_at_val_thr": 0.982,
+        "auroc_ci95": [
+          0.9874,
+          0.9941
+        ]
+      },
+      "TextSight 2026 (honest)": {
+        "n": 394,
+        "auroc": 0.9604,
+        "tpr_at_1fpr": 0.5,
+        "tpr_at_5fpr": 0.8036,
+        "accuracy": 0.8173,
+        "macro_f1": 0.7428,
+        "fpr_at_val_thr": 0.2101,
+        "tpr_at_val_thr": 0.9821,
+        "auroc_ci95": [
+          0.9361,
+          0.9802
+        ]
+      },
+      "TextSight 2026 (lit control)": {
+        "n": 362,
+        "auroc": 0.9963,
+        "tpr_at_1fpr": 0.9107,
+        "tpr_at_5fpr": 0.9821,
+        "accuracy": 0.9807,
+        "macro_f1": 0.9643,
+        "fpr_at_val_thr": 0.0196,
+        "tpr_at_val_thr": 0.9821
+      },
+      "CoAI frontier benchmark": {
+        "n": 1190,
+        "auroc": 0.9745,
+        "tpr_at_1fpr": 0.4622,
+        "tpr_at_5fpr": 0.8773,
+        "accuracy": 0.8941,
+        "macro_f1": 0.8933,
+        "fpr_at_val_thr": 0.1933,
+        "tpr_at_val_thr": 0.9815,
+        "auroc_ci95": [
+          0.9663,
+          0.9822
+        ]
+      },
+      "EditLens Enron (held-out domain)": {
+        "n": 2000,
+        "auroc": 0.982,
+        "tpr_at_1fpr": 0.644,
+        "tpr_at_5fpr": 0.902,
+        "accuracy": 0.863,
+        "macro_f1": 0.861,
+        "fpr_at_val_thr": 0.016,
+        "tpr_at_val_thr": 0.742,
+        "auroc_ci95": [
+          0.9774,
+          0.9862
+        ]
+      },
+      "EditLens Llama-3.3-70B (unseen model)": {
+        "n": 2000,
+        "auroc": 0.997,
+        "tpr_at_1fpr": 0.969,
+        "tpr_at_5fpr": 0.995,
+        "accuracy": 0.974,
+        "macro_f1": 0.974,
+        "fpr_at_val_thr": 0.047,
+        "tpr_at_val_thr": 0.995,
+        "auroc_ci95": [
+          0.9944,
+          0.9987
+        ]
+      },
+      "EditLens AI-edited": {
+        "n": 1600,
+        "auroc": 0.8756,
+        "tpr_at_1fpr": 0.3137,
+        "tpr_at_5fpr": 0.5625,
+        "accuracy": 0.7619,
+        "macro_f1": 0.7537,
+        "fpr_at_val_thr": 0.0563,
+        "tpr_at_val_thr": 0.58
+      },
+      "MAGE test": {
+        "n": 600,
+        "auroc": 0.5081,
+        "tpr_at_1fpr": 0.01,
+        "tpr_at_5fpr": 0.0333,
+        "accuracy": 0.4933,
+        "macro_f1": 0.4146,
+        "fpr_at_val_thr": 0.14,
+        "tpr_at_val_thr": 0.1267
+      },
+      "MAGE OOD GPT-4": {
+        "n": 595,
+        "auroc": 0.8684,
+        "tpr_at_1fpr": 0.1627,
+        "tpr_at_5fpr": 0.4475,
+        "accuracy": 0.7731,
+        "macro_f1": 0.7693,
+        "fpr_at_val_thr": 0.1067,
+        "tpr_at_val_thr": 0.6508,
+        "auroc_ci95": [
+          0.8373,
+          0.8932
+        ]
+      },
+      "MAGE OOD GPT-4 paraphrased": {
+        "n": 598,
+        "auroc": 0.8374,
+        "tpr_at_1fpr": 0.0604,
+        "tpr_at_5fpr": 0.3859,
+        "accuracy": 0.7308,
+        "macro_f1": 0.7232,
+        "fpr_at_val_thr": 0.1067,
+        "tpr_at_val_thr": 0.5671
+      },
+      "RAID clean": {
+        "n": 840,
+        "auroc": 0.6919,
+        "tpr_at_1fpr": 0.1636,
+        "tpr_at_5fpr": 0.3159,
+        "accuracy": 0.6369,
+        "macro_f1": 0.6251,
+        "fpr_at_val_thr": 0.145,
+        "tpr_at_val_thr": 0.4386,
+        "auroc_ci95": [
+          0.6549,
+          0.7281
+        ]
+      },
+      "RAID attacked": {
+        "n": 660,
+        "auroc": 0.6168,
+        "tpr_at_1fpr": 0.1242,
+        "tpr_at_5fpr": 0.2152,
+        "accuracy": 0.5864,
+        "macro_f1": 0.5422,
+        "fpr_at_val_thr": 0.103,
+        "tpr_at_val_thr": 0.2758
+      },
+      "v1 ID test (small open models)": {
+        "n": 913,
+        "auroc": 0.9785,
+        "tpr_at_1fpr": 0.7862,
+        "tpr_at_5fpr": 0.9203,
+        "accuracy": 0.9321,
+        "macro_f1": 0.8927,
+        "fpr_at_val_thr": 0.0688,
+        "tpr_at_val_thr": 0.9323
+      }
+    }
+  },
+  "attribution": {
+    "Stylometry + LR (v2)": {
+      "v2 ID test": {
+        "n": 2500,
+        "accuracy": 0.5448,
+        "macro_f1": 0.5341,
+        "ai_only_4lab_acc": 0.536,
+        "confusion": [
+          [
+            377,
+            48,
+            29,
+            4,
+            42
+          ],
+          [
+            67,
+            136,
+            58,
+            119,
+            120
+          ],
+          [
+            26,
+            23,
+            371,
+            45,
+            35
+          ],
+          [
+            13,
+            77,
+            81,
+            256,
+            73
+          ],
+          [
+            40,
+            34,
+            69,
+            135,
+            222
+          ]
+        ]
+      },
+      "CoAI frontier benchmark": {
+        "n": 1190,
+        "accuracy": 0.4025,
+        "macro_f1": 0.3978,
+        "ai_only_4lab_acc": 0.3933,
+        "confusion": [
+          [
+            254,
+            138,
+            72,
+            11,
+            120
+          ],
+          [
+            10,
+            27,
+            43,
+            21,
+            49
+          ],
+          [
+            18,
+            36,
+            151,
+            26,
+            64
+          ],
+          [
+            8,
+            27,
+            36,
+            47,
+            32
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      "EditLens Enron (held-out domain)": {
+        "n": 2000,
+        "accuracy": 0.665,
+        "macro_f1": 0.3629,
+        "ai_only_4lab_acc": 0.501,
+        "confusion": [
+          [
+            942,
+            25,
+            26,
+            3,
+            4
+          ],
+          [
+            109,
+            35,
+            163,
+            1,
+            0
+          ],
+          [
+            60,
+            7,
+            337,
+            0,
+            0
+          ],
+          [
+            59,
+            57,
+            97,
+            15,
+            3
+          ],
+          [
+            45,
+            6,
+            5,
+            0,
+            1
+          ]
+        ]
+      }
+    },
+    "TF-IDF + LR (v2)": {
+      "v2 ID test": {
+        "n": 2500,
+        "accuracy": 0.8412,
+        "macro_f1": 0.8396,
+        "ai_only_4lab_acc": 0.8385,
+        "confusion": [
+          [
+            469,
+            18,
+            2,
+            0,
+            11
+          ],
+          [
+            38,
+            335,
+            29,
+            15,
+            83
+          ],
+          [
+            13,
+            8,
+            458,
+            9,
+            12
+          ],
+          [
+            8,
+            9,
+            6,
+            460,
+            17
+          ],
+          [
+            4,
+            89,
+            6,
+            20,
+            381
+          ]
+        ]
+      },
+      "CoAI frontier benchmark": {
+        "n": 1190,
+        "accuracy": 0.6622,
+        "macro_f1": 0.6126,
+        "ai_only_4lab_acc": 0.5076,
+        "confusion": [
+          [
+            500,
+            62,
+            3,
+            4,
+            26
+          ],
+          [
+            14,
+            68,
+            19,
+            5,
+            44
+          ],
+          [
+            21,
+            66,
+            144,
+            22,
+            42
+          ],
+          [
+            4,
+            22,
+            13,
+            76,
+            35
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      "EditLens Enron (held-out domain)": {
+        "n": 2000,
+        "accuracy": 0.6885,
+        "macro_f1": 0.4884,
+        "ai_only_4lab_acc": 0.531,
+        "confusion": [
+          [
+            981,
+            8,
+            4,
+            0,
+            7
+          ],
+          [
+            124,
+            82,
+            21,
+            1,
+            80
+          ],
+          [
+            125,
+            24,
+            231,
+            3,
+            21
+          ],
+          [
+            75,
+            33,
+            12,
+            73,
+            38
+          ],
+          [
+            34,
+            7,
+            4,
+            2,
+            10
+          ]
+        ]
+      }
+    },
+    "DistilRoBERTa fine-tuned (v2)": {
+      "v2 ID test": {
+        "n": 2500,
+        "accuracy": 0.7516,
+        "macro_f1": 0.7503,
+        "ai_only_4lab_acc": 0.762,
+        "confusion": [
+          [
+            363,
+            63,
+            12,
+            1,
+            61
+          ],
+          [
+            4,
+            217,
+            20,
+            22,
+            237
+          ],
+          [
+            6,
+            26,
+            419,
+            25,
+            24
+          ],
+          [
+            1,
+            24,
+            16,
+            420,
+            39
+          ],
+          [
+            0,
+            10,
+            13,
+            17,
+            460
+          ]
+        ]
+      },
+      "CoAI frontier benchmark": {
+        "n": 1190,
+        "accuracy": 0.3782,
+        "macro_f1": 0.3849,
+        "ai_only_4lab_acc": 0.2269,
+        "confusion": [
+          [
+            315,
+            189,
+            3,
+            0,
+            88
+          ],
+          [
+            0,
+            10,
+            7,
+            2,
+            131
+          ],
+          [
+            0,
+            21,
+            85,
+            27,
+            162
+          ],
+          [
+            0,
+            2,
+            7,
+            40,
+            101
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      "EditLens Enron (held-out domain)": {
+        "n": 2000,
+        "accuracy": 0.679,
+        "macro_f1": 0.4326,
+        "ai_only_4lab_acc": 0.448,
+        "confusion": [
+          [
+            941,
+            4,
+            18,
+            0,
+            37
+          ],
+          [
+            34,
+            23,
+            130,
+            3,
+            118
+          ],
+          [
+            27,
+            15,
+            326,
+            1,
+            35
+          ],
+          [
+            12,
+            6,
+            91,
+            36,
+            86
+          ],
+          [
+            9,
+            2,
+            13,
+            1,
+            32
+          ]
+        ]
+      }
+    }
+  },
+  "textsight_per_model": {
+    "Stylometry + LR (v2)": {
+      "claude-haiku-4-5": {
+        "n": 12,
+        "auroc": 0.9519,
+        "recall_at_val_thr": 0.9167,
+        "median_p_ai": 0.9587,
+        "attr_counts": {
+          "google": 5,
+          "open_models": 4,
+          "anthropic": 2,
+          "human": 1
+        }
+      },
+      "claude-opus-5": {
+        "n": 12,
+        "auroc": 0.8654,
+        "recall_at_val_thr": 0.9167,
+        "median_p_ai": 0.6492,
+        "attr_counts": {
+          "open_models": 8,
+          "google": 3,
+          "human": 1
+        }
+      },
+      "gpt-4.1": {
+        "n": 12,
+        "auroc": 0.8442,
+        "recall_at_val_thr": 0.75,
+        "median_p_ai": 0.6096,
+        "attr_counts": {
+          "open_models": 7,
+          "human": 3,
+          "google": 2
+        }
+      },
+      "gpt-oss-120b": {
+        "n": 12,
+        "auroc": 0.9366,
+        "recall_at_val_thr": 1.0,
+        "median_p_ai": 0.8934,
+        "attr_counts": {
+          "google": 5,
+          "open_models": 7
+        }
+      },
+      "qwen-3.8-27b": {
+        "n": 8,
+        "auroc": 0.9723,
+        "recall_at_val_thr": 1.0,
+        "median_p_ai": 0.9662,
+        "attr_counts": {
+          "google": 3,
+          "openai": 1,
+          "open_models": 4
+        }
+      }
+    },
+    "TF-IDF + LR (v2)": {
+      "claude-haiku-4-5": {
+        "n": 12,
+        "auroc": 0.999,
+        "recall_at_val_thr": 1.0,
+        "median_p_ai": 0.9982,
+        "attr_counts": {
+          "anthropic": 9,
+          "open_models": 2,
+          "openai": 1
+        }
+      },
+      "claude-opus-5": {
+        "n": 12,
+        "auroc": 0.9075,
+        "recall_at_val_thr": 0.8333,
+        "median_p_ai": 0.769,
+        "attr_counts": {
+          "openai": 3,
+          "open_models": 4,
+          "human": 5
+        }
+      },
+      "gpt-4.1": {
+        "n": 12,
+        "auroc": 0.9795,
+        "recall_at_val_thr": 1.0,
+        "median_p_ai": 0.9735,
+        "attr_counts": {
+          "open_models": 6,
+          "openai": 3,
+          "google": 1,
+          "human": 1,
+          "anthropic": 1
+        }
+      },
+      "gpt-oss-120b": {
+        "n": 12,
+        "auroc": 0.998,
+        "recall_at_val_thr": 1.0,
+        "median_p_ai": 0.9921,
+        "attr_counts": {
+          "open_models": 11,
+          "openai": 1
+        }
+      },
+      "qwen-3.8-27b": {
+        "n": 8,
+        "auroc": 0.9297,
+        "recall_at_val_thr": 0.875,
+        "median_p_ai": 0.9526,
+        "attr_counts": {
+          "openai": 2,
+          "human": 1,
+          "open_models": 5
+        }
+      }
+    },
+    "DistilRoBERTa fine-tuned (v2)": {
+      "claude-haiku-4-5": {
+        "n": 12,
+        "auroc": 0.9924,
+        "recall_at_val_thr": 1.0,
+        "median_p_ai": 0.999,
+        "attr_counts": {
+          "open_models": 12
+        }
+      },
+      "claude-opus-5": {
+        "n": 12,
+        "auroc": 0.8893,
+        "recall_at_val_thr": 0.9167,
+        "median_p_ai": 0.9951,
+        "attr_counts": {
+          "open_models": 11,
+          "openai": 1
+        }
+      },
+      "gpt-4.1": {
+        "n": 12,
+        "auroc": 0.9864,
+        "recall_at_val_thr": 1.0,
+        "median_p_ai": 0.9987,
+        "attr_counts": {
+          "open_models": 11,
+          "anthropic": 1
+        }
+      },
+      "gpt-oss-120b": {
+        "n": 12,
+        "auroc": 0.9941,
+        "recall_at_val_thr": 1.0,
+        "median_p_ai": 0.999,
+        "attr_counts": {
+          "open_models": 12
+        }
+      },
+      "qwen-3.8-27b": {
+        "n": 8,
+        "auroc": 0.9294,
+        "recall_at_val_thr": 1.0,
+        "median_p_ai": 0.9968,
+        "attr_counts": {
+          "open_models": 8
+        }
+      }
+    }
+  },
+  "coai_bench_per_model": {
+    "Stylometry + LR (v2)": {
+      "anthropic/claude-opus-4.5": {
+        "n": 145,
+        "true_lab": "anthropic",
+        "auroc": 0.8108,
+        "recall_at_val_thr": 0.9103,
+        "lab_acc": 0.3724,
+        "attr_counts": {
+          "open_models": 36,
+          "google": 13,
+          "anthropic": 54,
+          "human": 14,
+          "openai": 28
+        }
+      },
+      "anthropic/claude-sonnet-4.5": {
+        "n": 150,
+        "true_lab": "anthropic",
+        "auroc": 0.9206,
+        "recall_at_val_thr": 0.9667,
+        "lab_acc": 0.6467,
+        "attr_counts": {
+          "anthropic": 97,
+          "open_models": 28,
+          "google": 13,
+          "human": 4,
+          "openai": 8
+        }
+      },
+      "google/gemini-3-pro-preview": {
+        "n": 150,
+        "true_lab": "google",
+        "auroc": 0.8962,
+        "recall_at_val_thr": 0.96,
+        "lab_acc": 0.3133,
+        "attr_counts": {
+          "anthropic": 36,
+          "open_models": 32,
+          "google": 47,
+          "openai": 27,
+          "human": 8
+        }
+      },
+      "openai/gpt-5.2-chat": {
+        "n": 150,
+        "true_lab": "openai",
+        "auroc": 0.8213,
+        "recall_at_val_thr": 0.9333,
+        "lab_acc": 0.18,
+        "attr_counts": {
+          "google": 21,
+          "anthropic": 43,
+          "openai": 27,
+          "open_models": 49,
+          "human": 10
+        }
+      }
+    },
+    "TF-IDF + LR (v2)": {
+      "anthropic/claude-opus-4.5": {
+        "n": 145,
+        "true_lab": "anthropic",
+        "auroc": 0.9585,
+        "recall_at_val_thr": 0.9379,
+        "lab_acc": 0.2621,
+        "attr_counts": {
+          "google": 14,
+          "openai": 52,
+          "open_models": 23,
+          "anthropic": 38,
+          "human": 18
+        }
+      },
+      "anthropic/claude-sonnet-4.5": {
+        "n": 150,
+        "true_lab": "anthropic",
+        "auroc": 0.9942,
+        "recall_at_val_thr": 1.0,
+        "lab_acc": 0.7067,
+        "attr_counts": {
+          "anthropic": 106,
+          "open_models": 19,
+          "openai": 14,
+          "google": 8,
+          "human": 3
+        }
+      },
+      "google/gemini-3-pro-preview": {
+        "n": 150,
+        "true_lab": "google",
+        "auroc": 0.9825,
+        "recall_at_val_thr": 0.98,
+        "lab_acc": 0.5067,
+        "attr_counts": {
+          "google": 76,
+          "anthropic": 13,
+          "openai": 22,
+          "open_models": 35,
+          "human": 4
+        }
+      },
+      "openai/gpt-5.2-chat": {
+        "n": 150,
+        "true_lab": "openai",
+        "auroc": 0.9653,
+        "recall_at_val_thr": 0.96,
+        "lab_acc": 0.4533,
+        "attr_counts": {
+          "open_models": 44,
+          "openai": 68,
+          "anthropic": 19,
+          "human": 14,
+          "google": 5
+        }
+      }
+    },
+    "DistilRoBERTa fine-tuned (v2)": {
+      "anthropic/claude-opus-4.5": {
+        "n": 145,
+        "true_lab": "anthropic",
+        "auroc": 0.9563,
+        "recall_at_val_thr": 0.9517,
+        "lab_acc": 0.1517,
+        "attr_counts": {
+          "open_models": 99,
+          "anthropic": 22,
+          "openai": 18,
+          "google": 6
+        }
+      },
+      "anthropic/claude-sonnet-4.5": {
+        "n": 150,
+        "true_lab": "anthropic",
+        "auroc": 0.986,
+        "recall_at_val_thr": 1.0,
+        "lab_acc": 0.42,
+        "attr_counts": {
+          "anthropic": 63,
+          "open_models": 63,
+          "google": 21,
+          "openai": 3
+        }
+      },
+      "google/gemini-3-pro-preview": {
+        "n": 150,
+        "true_lab": "google",
+        "auroc": 0.9906,
+        "recall_at_val_thr": 0.9933,
+        "lab_acc": 0.2667,
+        "attr_counts": {
+          "open_models": 101,
+          "google": 40,
+          "anthropic": 7,
+          "openai": 2
+        }
+      },
+      "openai/gpt-5.2-chat": {
+        "n": 150,
+        "true_lab": "openai",
+        "auroc": 0.9644,
+        "recall_at_val_thr": 0.98,
+        "lab_acc": 0.0667,
+        "attr_counts": {
+          "open_models": 131,
+          "anthropic": 7,
+          "openai": 10,
+          "google": 2
+        }
+      }
+    }
+  },
+  "ntl_4lab_attribution": {
+    "Stylometry + LR (v2) (zero-shot)": {
+      "n": 4000,
+      "accuracy": 0.269,
+      "macro_f1": 0.2341,
+      "confusion": [
+        [
+          427,
+          141,
+          413,
+          19
+        ],
+        [
+          605,
+          149,
+          222,
+          24
+        ],
+        [
+          276,
+          235,
+          464,
+          25
+        ],
+        [
+          554,
+          173,
+          237,
+          36
+        ]
+      ]
+    },
+    "TF-IDF + LR (v2) (zero-shot)": {
+      "n": 4000,
+      "accuracy": 0.3733,
+      "macro_f1": 0.3409,
+      "confusion": [
+        [
+          810,
+          69,
+          10,
+          111
+        ],
+        [
+          728,
+          89,
+          38,
+          145
+        ],
+        [
+          354,
+          45,
+          425,
+          176
+        ],
+        [
+          690,
+          108,
+          33,
+          169
+        ]
+      ]
+    },
+    "DistilRoBERTa fine-tuned (v2) (zero-shot)": {
+      "n": 4000,
+      "accuracy": 0.375,
+      "macro_f1": 0.3384,
+      "confusion": [
+        [
+          672,
+          10,
+          13,
+          305
+        ],
+        [
+          650,
+          12,
+          89,
+          249
+        ],
+        [
+          113,
+          10,
+          511,
+          366
+        ],
+        [
+          638,
+          20,
+          37,
+          305
+        ]
+      ]
+    },
+    "Stylometry + LR (NTL in-domain)": {
+      "n": 4000,
+      "accuracy": 0.5202,
+      "macro_f1": 0.5085,
+      "confusion": [
+        [
+          574,
+          99,
+          191,
+          136
+        ],
+        [
+          164,
+          456,
+          171,
+          209
+        ],
+        [
+          150,
+          69,
+          748,
+          33
+        ],
+        [
+          199,
+          329,
+          169,
+          303
+        ]
+      ]
+    },
+    "TF-IDF + LR (NTL in-domain)": {
+      "n": 4000,
+      "accuracy": 0.7147,
+      "macro_f1": 0.7112,
+      "confusion": [
+        [
+          789,
+          40,
+          9,
+          162
+        ],
+        [
+          60,
+          651,
+          31,
+          258
+        ],
+        [
+          10,
+          8,
+          963,
+          19
+        ],
+        [
+          136,
+          367,
+          41,
+          456
+        ]
+      ]
+    }
+  },
+  "v1_comparison": {
+    "Stylometry + LR": {
+      "MAGE test": {
+        "auroc": 0.5373333333333333,
+        "tpr_at_1fpr": 0.04666666666666667,
+        "tpr_at_5fpr": 0.08666666666666667,
+        "macro_f1": 0.5156268019836237
+      },
+      "MAGE OOD GPT-4": {
+        "auroc": 0.7208474576271187,
+        "tpr_at_1fpr": 0.023728813559322035,
+        "tpr_at_5fpr": 0.13220338983050847,
+        "macro_f1": 0.6594566720311899
+      },
+      "MAGE OOD GPT-4 paraphrased": {
+        "auroc": 0.7545190156599553,
+        "tpr_at_1fpr": 0.006711409395973154,
+        "tpr_at_5fpr": 0.11073825503355705,
+        "macro_f1": 0.7056724498584963
+      },
+      "RAID clean": {
+        "auroc": 0.4702613636363636,
+        "tpr_at_1fpr": 0.05,
+        "tpr_at_5fpr": 0.1318181818181818,
+        "macro_f1": 0.4722268025996327
+      },
+      "RAID attacked": {
+        "auroc": 0.6014233241505968,
+        "tpr_at_1fpr": 0.012121212121212121,
+        "tpr_at_5fpr": 0.04242424242424243,
+        "macro_f1": 0.5993065542625906
+      }
+    },
+    "TF-IDF + LR": {
+      "MAGE test": {
+        "auroc": 0.4935999999999999,
+        "tpr_at_1fpr": 0.023333333333333334,
+        "tpr_at_5fpr": 0.08,
+        "macro_f1": 0.46596507954706595
+      },
+      "MAGE OOD GPT-4": {
+        "auroc": 0.8582146892655367,
+        "tpr_at_1fpr": 0.25084745762711863,
+        "tpr_at_5fpr": 0.5389830508474577,
+        "macro_f1": 0.7702285221025851
+      },
+      "MAGE OOD GPT-4 paraphrased": {
+        "auroc": 0.8778076062639821,
+        "tpr_at_1fpr": 0.26174496644295303,
+        "tpr_at_5fpr": 0.5436241610738255,
+        "macro_f1": 0.7973046033520179
+      },
+      "RAID clean": {
+        "auroc": 0.6193977272727273,
+        "tpr_at_1fpr": 0.17954545454545454,
+        "tpr_at_5fpr": 0.32272727272727275,
+        "macro_f1": 0.5787583514580512
+      },
+      "RAID attacked": {
+        "auroc": 0.6733103764921946,
+        "tpr_at_1fpr": 0.2,
+        "tpr_at_5fpr": 0.3,
+        "macro_f1": 0.6131051290572727
+      },
+      "TextSight 2026 (honest)": {
+        "auroc": 0.777,
+        "tpr_at_1fpr": 0.214,
+        "tpr_at_5fpr": 0.321,
+        "per_generator": {
+          "claude-haiku-4-5": 0.939,
+          "claude-opus-5": 0.442,
+          "gpt-4.1": 0.855,
+          "gpt-oss-120b": 0.899,
+          "qwen-3.8-27b": 0.736
+        }
+      }
+    },
+    "DistilRoBERTa fine-tuned": {
+      "MAGE test": {
+        "auroc": 0.6468555555555555,
+        "tpr_at_1fpr": 0.013333333333333334,
+        "tpr_at_5fpr": 0.07666666666666666,
+        "macro_f1": 0.5189525462962963
+      },
+      "MAGE OOD GPT-4": {
+        "auroc": 0.8952203389830508,
+        "tpr_at_1fpr": 0.18305084745762712,
+        "tpr_at_5fpr": 0.3898305084745763,
+        "macro_f1": 0.8213638320531123
+      },
+      "MAGE OOD GPT-4 paraphrased": {
+        "auroc": 0.897013422818792,
+        "tpr_at_1fpr": 0.18120805369127516,
+        "tpr_at_5fpr": 0.39932885906040266,
+        "macro_f1": 0.7895569575707413
+      },
+      "RAID clean": {
+        "auroc": 0.7568295454545455,
+        "tpr_at_1fpr": 0.17954545454545454,
+        "tpr_at_5fpr": 0.42045454545454547,
+        "macro_f1": 0.6800595238095238
+      },
+      "RAID attacked": {
+        "auroc": 0.7270064279155188,
+        "tpr_at_1fpr": 0.23333333333333334,
+        "tpr_at_5fpr": 0.3878787878787879,
+        "macro_f1": 0.5955620942240516
+      },
+      "TextSight 2026 (honest)": {
+        "auroc": 0.831,
+        "tpr_at_1fpr": 0.304,
+        "tpr_at_5fpr": 0.429,
+        "per_generator": {
+          "claude-haiku-4-5": 0.966,
+          "claude-opus-5": 0.511,
+          "gpt-4.1": 0.972,
+          "gpt-oss-120b": 0.929,
+          "qwen-3.8-27b": 0.753
+        }
+      }
+    }
+  }
+}

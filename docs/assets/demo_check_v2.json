@@ -1,0 +1,114 @@
+[
+ {
+  "id": "ts_hw-1061760036-0",
+  "display": "Human (Wikipedia)",
+  "label": "human",
+  "model": "human",
+  "source": "textsight_honest",
+  "text": "Roman society under the Republic was primarily a cultural mix of Latin and Etruscan societies, as well as of Sabine, Oscan, and Greek cultural elements, which is especially visible in the Roman Pantheon. Its political organization developed at around the same time as direct democracy in Ancient Greece, with collective and annual magistracies, overseen by a senate. The top magistrates were the two consuls, who had an extensive range of executive, legislative, judicial, military, and religious powers. Even though a small number of powerful families (called gentes) monopolised the main magistracies, the Roman Republic is generally considered one of the earliest examples of representative democracy. Roman institutions underwent considerable changes throughout the Republic to adapt to the difficulties it faced, such as the creation of promagistracies to rule its conquered provinces, or the composition of the senate.",
+  "p_ai": 0.5603383943823357,
+  "probs": [
+   0.36036966783481605,
+   0.1910469828809635,
+   0.00493764437435508,
+   0.008352536434544061,
+   0.43529316847532135
+  ]
+ },
+ {
+  "id": "coai_bench_311",
+  "display": "OpenAI (GPT-5.2)",
+  "label": "openai",
+  "model": "openai/gpt-5.2-chat",
+  "source": "coai_benchmark",
+  "text": "As robots increasingly operate in close physical proximity to humans, it is crucial to ensure that their decisions and actions are consistent with human values. Achieving this requires robots to correctly infer the underlying intentions behind human-issued commands. In this work, we define a safe robot as one that receives a natural-language command from a human, selects an action in response, and accurately anticipates how humans would evaluate that action if it were carried out in the real world. Our contributions are twofold. First, we present a web-based platform that allows users to propose commands to simulated robots. The robots act on these commands, after which users provide positive and/or negative feedback. Using this data, we train a critic for each robot to predict the crowd's responses to a given crowd-proposed command. Second, we demonstrate that robot morphology influences how language is grounded. Specifically, the critics indicate that two of the robots in our study achieve lower prediction error than the others. According to our definition, these robots are therefore safer, as they more accurately ground the proposed commands.",
+  "p_ai": 0.3117769299155339,
+  "probs": [
+   0.3635182182652488,
+   0.12841130595564934,
+   0.015607105502957708,
+   0.012137175175775637,
+   0.48032619510036845
+  ]
+ },
+ {
+  "id": "ts_ai2026-claude-opus-5-2",
+  "display": "Anthropic (Claude Opus 5)",
+  "label": "anthropic",
+  "model": "claude-opus-5",
+  "source": "textsight_honest",
+  "text": "Jazz is a musical genre that originated in the African American communities of New Orleans, Louisiana, in the late nineteenth and early twentieth centuries. It emerged from a confluence of traditions, including blues, ragtime, spirituals, work songs, brass band marches, and elements of European harmony and instrumentation. Jazz is commonly characterized by improvisation, syncopated rhythms, a distinctive rhythmic quality often described as swing, call-and-response patterns, and the use of blue notes - pitches sounded at a slightly lower frequency than those of the standard major scale. Typical ensembles range from small combos of three to seven musicians to large big bands of fifteen or more players, with common instruments including the trumpet, saxophone, trombone, clarinet, piano, double bass, guitar, and drum kit. Because performers frequently reinterpret existing compositions, a single piece may vary substantially from one performance to another. Over the twentieth century, jazz developed into numerous substyles and spread throughout the world. Early forms such as New Orleans or Dixieland jazz gave way in the 1920s and 1930s to the arranged dance music of the swing era, associated with bandleaders including Duke Ellington, Count Basie, and Benny Goodman. In the 1940s, bebop introduced faster tempos, complex harmonies, and a greater emphasis on virtuosic solo improvisation, exemplified by Charlie Parker and Dizzy Gillespie. Subsequent decades produced cool jazz, hard bop, modal jazz, free jazz, and, from the late 1960s, jazz fusion, which incorporated electric instruments and rock and funk rhythms. Musicians such as Louis Armstrong, Billie Holiday, Ella Fitzgerald, Miles",
+  "p_ai": 0.9928775687576062,
+  "probs": [
+   0.04904830753727321,
+   0.3584958361196113,
+   0.037804899565521105,
+   0.004702709378041297,
+   0.5499482473995531
+  ]
+ },
+ {
+  "id": "coai_bench_609",
+  "display": "Anthropic (Claude Sonnet 4.5)",
+  "label": "anthropic",
+  "model": "anthropic/claude-sonnet-4.5",
+  "source": "coai_benchmark",
+  "text": "Modern deep neural networks can memorize entire datasets even when labels are entirely random. To address overfitting caused by noisy labels, we introduce MentorNet, a novel approach that employs an auxiliary neural network to guide the training of a base network, which we term StudentNet. Throughout the training process, MentorNet generates a curriculum - essentially a sample weighting strategy - that directs StudentNet to prioritize samples with likely correct labels. In contrast to conventional curricula typically designed by human experts, MentorNet learns a data-driven curriculum that evolves dynamically alongside StudentNet. Our experimental findings show that this method substantially enhances the generalization performance of deep networks when trained on datasets with corrupted labels. Remarkably, we obtain the best-published performance on WebVision, a large-scale benchmark dataset comprising 2.2 million real-world images with noisy labels. Code is available at https://github.com/google/mentornet",
+  "p_ai": 0.9874750536425722,
+  "probs": [
+   0.057817027604782086,
+   0.5296219130087809,
+   0.3117690323760439,
+   0.024746012117736832,
+   0.07604601489265615
+  ]
+ },
+ {
+  "id": "coai_bench_7",
+  "display": "Google (Gemini 3 Pro)",
+  "label": "google",
+  "model": "google/gemini-3-pro-preview",
+  "source": "coai_benchmark",
+  "text": "A significant challenge in machine learning is the discrepancy between training datasets and the real-world data encountered during deployment. In the context of language modeling, user-generated content - such as private messaging - evolves over time and may diverge significantly from the static distributions observed in publicly available corpora. Nevertheless, public data remains essential for establishing foundational linguistic knowledge. This study investigates strategies for the distributed fine-tuning of a general model on private user data, subject to the constraints of preserving performance on the general domain and minimizing communication overhead. We introduce a novel technique that substantially enhances prediction accuracy on user-specific language relative to a general model and surpasses gradient compression methods in communication efficiency. The proposed method is computationally efficient, achieving a nearly 70% reduction in perplexity and an 8.7 percentage point increase in the keystroke saving rate for informal English. Furthermore, we demonstrate that the applicability of our approach extends beyond language modeling tasks. Finally, we present an experimental framework for assessing the differential privacy of distributed training, showing that our method offers robust privacy guarantees.",
+  "p_ai": 0.99995551673912,
+  "probs": [
+   0.0006746717999885225,
+   0.014159928057842342,
+   0.03316731040349763,
+   0.8772116293623785,
+   0.07478646037629302
+  ]
+ },
+ {
+  "id": "el_llama_e1f2c67b78123fe325d3c0ade7d7505c",
+  "display": "Open (Llama-3.3-70B)",
+  "label": "open_models",
+  "model": "meta-llama/Llama-3.3-70B-Instruct-Turbo",
+  "source": "editlens_llama",
+  "text": "The Unyielding Spirit of Noor Inayat Khan: A Forgotten Heroine of World War II In the midst of World War II, a young Indian-British woman named Noor Inayat Khan embarked on a perilous journey to Nazi-occupied France, determined to play her part in the Allied resistance. As a radio operator for the British Special Operations Executive (SOE), Noor's bravery and unwavering dedication to the cause would ultimately lead to her tragic demise, but not before she left an indelible mark on the war effort. Born in Moscow in 1914 to an Indian father and American mother, Noor was raised in a family that valued freedom and justice. Her father, Inayat Khan, was a Sufi mystic and musician who instilled in her a strong sense of compassion and courage. After moving to France with her family, Noor became fluent in French and developed a deep love for the country and its people. In 1940, Noor joined the Women's Auxiliary Air Force (WAAF) in Britain, where she was trained as a radio operator. Her language skills and technical expertise made her an ideal candidate for the SOE, which was responsible for conducting clandestine operations behind enemy lines. In June 1943, Noor was sent to France, where she became the first female radio operator to be deployed in the country. Noor's time in France was marked by extreme danger and hardship. She was constantly on the move, using her radio skills to transmit vital information back to London while evading capture by the",
+  "p_ai": 0.8429208995268407,
+  "probs": [
+   0.17715114109156807,
+   0.07360792465244932,
+   0.0021237994048083153,
+   0.039328571356364084,
+   0.7077885634948101
+  ]
+ },
+ {
+  "id": "ts_ai2026-gpt-oss-120b-1",
+  "display": "Open (gpt-oss-120b)",
+  "label": "open_models",
+  "model": "gpt-oss-120b",
+  "source": "textsight_honest",
+  "text": "The multiplexed spatial transcriptomic analysis revealed a heterogeneous distribution of immune and stromal compartments within the primary colorectal adenocarcinomas, with CD8+ T-cell clusters preferentially localized to the tumor-epithelial interface (Figure 3A) and fibroblast activation protein-positive cancer-associated fibroblasts (CAFs) concentrated in perivascular niches (Figure 3B). Quantitative deconvolution indicated that regions exhibiting a high CD8+/CAFs ratio displayed a median overall survival advantage of 18 months compared with CAF-dominant zones (p < 0.001), a finding corroborated by the Kaplan-Meier curves in Figure 4C. Moreover, single-cell RNA-sequencing of microdissected areas confirmed up-regulation of interferon-γ-responsive genes (e.g., CXCL9, CXCL10) in the immune-rich sectors, whereas the stromal-rich sectors expressed elevated levels of extracellular matrix remodeling enzymes (MMP2, MMP14) and immunosuppressive cytokines (TGF-β1, IL-10). Functional pathway enrichment demonstrated that the immune-rich microenvironment was enriched for antigen presentation and cytotoxicity pathways (adjusted q = 0.002), whereas the CAF-enriched microenvironment showed activation of epithelial-mesenchymal transition and angiogenesis signatures (adjusted q = 0.001). Importantly, integration of spatial proteomics with histological scoring revealed that tumors with a spatially segregated pattern - characterized by a clear demarcation between immune and CAF compartments - exhibited reduced expression of the checkpoint ligand PD-L1 (Figure 5D) and responded more favorably to anti-PD-1 therapy in the neoadjuvant cohort (response rate = 62 % versus 38 % in non-segregated tumors, p = 0.03). These data collectively suggest that the spatial architecture of the tumour microenvironment not only dictates prognostic outcomes but also modulates therapeutic susceptibility in colorectal cancer.",
+  "p_ai": 0.9956332145455483,
+  "probs": [
+   0.005733136345033166,
+   0.006301817439352676,
+   0.0030505213876767926,
+   0.010256568066108003,
+   0.9746579567618293
+  ]
+ }
+]

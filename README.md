@@ -8,6 +8,90 @@ Most AI-text benchmarks pair human texts from one corpus with machine texts from
 
 A [live demo](https://eforus-overseer.github.io/Ghostwriter/#demo) on the project page runs the TF-IDF + LR detector in the browser on any pasted text. Six detectors are compared on binary detection (human vs AI) and four of them also on six-way attribution (human + five seen generators): zero-shot log-perplexity and Binoculars, stylometry, TF-IDF, a logistic regression on the language-model scores, and a fine-tuned DistilRoBERTa. Everything runs on an 8-core CPU.
 
+<!-- V2_START -->
+## Ghostwriter v2: Frontier Multi-Lab Detection & Attribution
+
+Ghostwriter v1 showed that detectors trained on small open models (0.36B–1.5B) learn how those models write, not a general signature of frontier AI text — on **TextSight 2026**, v1 missed **Claude Opus 5** completely (0.442–0.511 AUROC).
+
+**Ghostwriter v2** trains on a balanced, leak-free, multi-lab frontier dataset (**12,500 train / 2,000 val / 2,500 ID test**, 5 classes: **Human, OpenAI, Anthropic, Google, Open models**) sourced from **EditLens** (`gpt-4.1`, `claude-sonnet-4`, `gemini-2.5-flash`), **CoAI** (`gpt-5-nano`, `claude-haiku-4.5`, `gemini-3-flash`, `gpt-oss-120b`), **DetectRL-X English** Wiki & Academic (`gpt-4o`, `gemini-2.5-flash`, `deepseek-v3`, `qwen-max`), and v1 small open models — with **identical markdown/artifact stripping across human and AI text** and **zero text overlap** with any evaluation set.
+
+### v2 Evaluation Set Definitions
+
+| Evaluation set | n (human / AI) | What it contains | Seen in training? |
+|---|---:|---|---|
+| **v2 ID test** | 2,500 (500 / 2,000) | Held-out sources from EditLens, CoAI test, and DetectRL-X test across all 5 classes (500 per class). | Domains & labs seen; source documents disjoint. |
+| **TextSight 2026 (honest)** | 394 (338 / 56) | Pre-2022 Wikipedia + non-Anglophone PMC human texts vs. 5 frontier models (`claude-opus-5`, `claude-haiku-4-5`, `gpt-4.1`, `gpt-oss-120b`, `qwen-3.8-27b`). | **Never trained on.** Unseen benchmark & unseen `claude-opus-5`, `qwen-3.8-27b`. |
+| **TextSight 2026 (lit control)** | 362 (306 / 56) | Pre-1940 public-domain literature humans vs. the same 56 AI texts (negative control showing how archaic human text inflates AUROC). | **Never trained on.** |
+| **CoAI frontier benchmark** | 1,190 (595 / 595) | arXiv abstracts: 595 human vs. 4 unseen stronger frontier models (`claude-opus-4.5`, `claude-sonnet-4.5`, `gemini-3-pro`, `gpt-5.2`). | **Never trained on.** All 4 AI models are unseen stronger versions. |
+| **EditLens Enron** | 2,000 (1,000 / 1,000) | Held-out email domain (`enron_email`) with human emails and frontier AI generations. | **Unseen domain.** |
+| **EditLens Llama-3.3-70B** | 2,000 (1,000 / 1,000) | Matched human texts vs. unseen open frontier model `meta-llama/Llama-3.3-70B-Instruct-Turbo`. | **Unseen model family.** |
+| **EditLens AI-edited** | 1,600 (800 / 800) | Human texts vs. AI-edited versions from EditLens test (`ai_edited`). | **Unseen edit regime** (training uses `ai_generated` only). |
+| **Kaggle Name That LLM 2026** | 4,000 AI-only | Clean (non-proxy) AI passages from 16 unseen 2026 models across 4 labs (`GPT-5.5/5.6/6`, `Claude 4.6/4.8/5/Fable`, `Gemini 3.1/3.6/3.7/3.8`, `GLM-5.3/Kimi-K3/Qwen3.8`), split strictly by prompt group. | AI-only attribution track (zero-shot transfer vs. in-domain upper bound). |
+| **MAGE & RAID (v1 external)** | 3,293 | Exact same 5 external slices from v1 (`MAGE test`, `MAGE OOD GPT-4`, `MAGE OOD GPT-4 paraphrased`, `RAID clean`, `RAID attacked`) for direct v1 vs. v2 comparison. | **Never trained on.** |
+
+### v1 vs. v2 Head-to-Head on Strictly Held-Out Benchmarks
+
+![v1 vs v2 external benchmarks](assets/charts/v2_vs_v1_external.png)
+
+| Benchmark | v1 TF-IDF | v1 DistilRoBERTa | v2 TF-IDF + LR | v2 DistilRoBERTa | Takeaway |
+|---|---:|---:|---:|---:|---|
+| **TextSight 2026 (honest)** | 0.777 | 0.831 | **0.965** (68% @1%FPR) | **0.960** (50% @1%FPR) | Massive jump (+0.188 AUROC for TF-IDF; 3x TPR@1%FPR). |
+| **TextSight: Claude Opus 5** | 0.442 | 0.511 | **0.907** | **0.889** | Went from coin-flip to ~0.90 AUROC on an unseen flagship model. |
+| **MAGE OOD GPT-4** | 0.858 | 0.895 | 0.850 | 0.868 | Comparable (~0.85–0.87); GPT-4 is well separated by both. |
+| **MAGE OOD GPT-4 paraphrased** | 0.878 | 0.897 | 0.856 | 0.837 | Comparable (~0.84–0.86). |
+| **RAID clean** | 0.619 | 0.757 | 0.654 | 0.692 | Older 2022–23 generators remain harder than 2025–26 frontier models. |
+| **MAGE test (2022–23 models)** | 0.494 | 0.647 | 0.479 | 0.508 | 2022 base/early models (OPT, GPT-J, LLaMA-1) write unlike 2025–26 RLHF models. |
+
+### v2 Binary Human vs. AI Detection (AUROC / TPR@1%FPR)
+
+| Evaluation Set | n | Stylometry + LR (v2) | TF-IDF + LR (v2) | DistilRoBERTa fine-tuned (v2) |
+|---|---:|---:|---:|---:|
+| v2 ID test | 2,500 | 0.938 (0.42) | 0.991 (0.85) | 0.991 (0.88) |
+| TextSight 2026 (honest) | 394 | 0.910 (0.05) | 0.965 (0.68) | 0.960 (0.50) |
+| TextSight 2026 (lit control) | 362 | 0.973 (0.68) | 0.988 (0.88) | 0.996 (0.91) |
+| CoAI frontier benchmark | 1,190 | 0.863 (0.25) | 0.975 (0.70) | 0.975 (0.46) |
+| EditLens Enron (held-out domain) | 2,000 | 0.894 (0.32) | 0.969 (0.54) | 0.982 (0.64) |
+| EditLens Llama-3.3-70B (unseen model) | 2,000 | 0.899 (0.16) | 0.996 (0.93) | 0.997 (0.97) |
+| EditLens AI-edited | 1,600 | 0.780 (0.14) | 0.831 (0.30) | 0.876 (0.31) |
+| MAGE test | 600 | 0.557 (0.06) | 0.479 (0.00) | 0.508 (0.01) |
+| MAGE OOD GPT-4 | 595 | 0.706 (0.08) | 0.850 (0.14) | 0.868 (0.16) |
+| MAGE OOD GPT-4 paraphrased | 598 | 0.736 (0.06) | 0.856 (0.14) | 0.837 (0.06) |
+| RAID clean | 840 | 0.428 (0.06) | 0.654 (0.13) | 0.692 (0.16) |
+| RAID attacked | 660 | 0.577 (0.02) | 0.632 (0.08) | 0.617 (0.12) |
+| v1 ID test (small open models) | 913 | 0.861 (0.36) | 0.961 (0.74) | 0.979 (0.79) |
+
+### Per-Frontier-Model Detection (TextSight 2026 & CoAI Frontier Benchmark)
+
+![Per-frontier-model AUROC](assets/charts/v2_frontier_models.png)
+
+| Benchmark & Unseen Model | Lab | n | Stylometry + LR (v2) | TF-IDF + LR (v2) | DistilRoBERTa (v2) |
+|---|---|---:|---:|---:|---:|
+| TextSight: `claude-opus-5` | Anthropic | 12 | 0.865 | 0.907 | 0.889 |
+| TextSight: `claude-haiku-4-5` | Anthropic | 12 | 0.952 | 0.999 | 0.992 |
+| TextSight: `gpt-4.1` | OpenAI | 12 | 0.844 | 0.980 | 0.986 |
+| TextSight: `gpt-oss-120b` | Open | 12 | 0.937 | 0.998 | 0.994 |
+| TextSight: `qwen-3.8-27b` | Open | 8 | 0.972 | 0.930 | 0.929 |
+| CoAI bench: `anthropic/claude-opus-4.5` | Anthropic | 145 | 0.811 (lab 37%) | 0.959 (lab 26%) | 0.956 (lab 15%) |
+| CoAI bench: `anthropic/claude-sonnet-4.5` | Anthropic | 150 | 0.921 (lab 65%) | 0.994 (lab 71%) | 0.986 (lab 42%) |
+| CoAI bench: `google/gemini-3-pro-preview` | Google | 150 | 0.896 (lab 31%) | 0.983 (lab 51%) | 0.991 (lab 27%) |
+| CoAI bench: `openai/gpt-5.2-chat` | OpenAI | 150 | 0.821 (lab 18%) | 0.965 (lab 45%) | 0.964 (lab 7%) |
+
+### 5-Way Multi-Lab Attribution & Kaggle Name That LLM 2026
+
+![v2 5-way attribution confusion matrix](assets/charts/v2_confusion.png)
+
+- **v2 ID test (5-way: Human / OpenAI / Anthropic / Google / Open, chance 20%):** TF-IDF + LR reaches **84.1%** accuracy (macro-F1 **0.840**), beating DistilRoBERTa (**75.2%**) and Stylometry (**54.5%**). Human (94%), Anthropic (92%), and Google (92%) separate cleanly; the main confusion is between **OpenAI** (67%) and **Open** (76%, 17–18% mutual confusion, largely driven by OpenAI's open-weight `gpt-oss-120b` in the Open class).
+- **CoAI frontier benchmark (unseen stronger models, 4 classes):** TF-IDF + LR achieves **66.2%** accuracy (macro-F1 **0.613**), correctly attributing 71% of unseen Claude Sonnet 4.5, 51% of Gemini 3 Pro, and 45% of GPT-5.2 texts to their lab.
+- **EditLens Enron (unseen email domain):** TF-IDF + LR holds **68.8%** accuracy (DistilRoBERTa **67.9%**).
+- **Kaggle Name That LLM 2026 (AI-only 4-lab attribution across 16 unseen 2026 models, n=4,000, chance 25%):**
+  - *Zero-shot transfer from main v2:* **37.3%** (TF-IDF) and **37.5%** (DistilRoBERTa) — above chance, showing a real generational & prompt-style transfer gap.
+  - *In-domain supervised upper bound (trained on NTL prompt-disjoint train split):* **71.5%** accuracy (macro-F1 **0.711**) for TF-IDF + LR vs. **52.0%** for Stylometry + LR — proving 2026 frontier labs retain distinct lexical signatures when matched in-domain.
+
+The live browser demo at **[eforus-overseer.github.io/Ghostwriter](https://eforus-overseer.github.io/Ghostwriter/)** runs the compact **v2 TF-IDF + LR** model (3.87 MB, verified to `1.1e-15` max diff against Python) by default, with a toggle to switch back to v1 small models.
+
+---
+<!-- V2_END -->
+
 ## Results
 
 Every number here comes from results/metrics.json (written by scripts/evaluate.py). The full tables, including accuracy, macro-F1, false-positive rates, bootstrap intervals, per-generator recall, per-domain AUROC, per-attack RAID AUROC and all confusion matrices, are in [results/RESULTS.md](results/RESULTS.md).
